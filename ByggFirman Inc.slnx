@@ -1,4 +1,4 @@
 <Solution>
   <Project Path="ByggFirman Inc/ByggFirman Inc.csproj" />
-  <Project Path="Entitites/Entitites.csproj" />
+  <Project Path="Entitites/Entities.csproj" />
 </Solution>

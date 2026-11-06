@@ -9,7 +9,7 @@ using System;
 
 #nullable disable
 
-namespace ByggFirman_Inc.Migrations
+namespace ByggFirma_SOS.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
     [Migration("00000000000000_CreateIdentitySchema")]
@@ -25,7 +25,7 @@ namespace ByggFirman_Inc.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ByggFirman_Inc.Data.ApplicationUser", b =>
+            modelBuilder.Entity("ByggFirma_SOS.Data.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -256,7 +256,7 @@ namespace ByggFirman_Inc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("ByggFirman_Inc.Data.ApplicationUser", null)
+                    b.HasOne("ByggFirma_SOS.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -265,7 +265,7 @@ namespace ByggFirman_Inc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("ByggFirman_Inc.Data.ApplicationUser", null)
+                    b.HasOne("ByggFirma_SOS.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -274,7 +274,7 @@ namespace ByggFirman_Inc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserPasskey<string>", b =>
                 {
-                    b.HasOne("ByggFirman_Inc.Data.ApplicationUser", null)
+                    b.HasOne("ByggFirma_SOS.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -340,7 +340,7 @@ namespace ByggFirman_Inc.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ByggFirman_Inc.Data.ApplicationUser", null)
+                    b.HasOne("ByggFirma_SOS.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -349,7 +349,7 @@ namespace ByggFirman_Inc.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("ByggFirman_Inc.Data.ApplicationUser", null)
+                    b.HasOne("ByggFirma_SOS.Data.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

@@ -11,7 +11,7 @@ using Microsoft.Extensions.Primitives;
 using System.Security.Claims;
 using System.Text.Json;
 
-namespace Microsoft.AspNetCore.Routing
+namespace ByggFirman_Inc.Components.Account
 {
     internal static class IdentityComponentsEndpointRouteBuilderExtensions
     {
