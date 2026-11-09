@@ -1,4 +1,4 @@
-using ByggFirman_Inc.Data;
+using Infrastructure.Identity;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 

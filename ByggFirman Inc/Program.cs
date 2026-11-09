@@ -1,6 +1,7 @@
 using ByggFirman_Inc.Components;
 using ByggFirman_Inc.Components.Account;
-using ByggFirman_Inc.Data;
+using Infrastructure.Data;
+using Infrastructure.Identity;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;

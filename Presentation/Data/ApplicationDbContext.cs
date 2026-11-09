@@ -1,9 +1,10 @@
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore;
 using Entities;
 using Entities.Entities;
+using Infrastructure.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 
-namespace ByggFirman_Inc.Data
+namespace Infrastructure.Data
 {
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
     {
@@ -37,6 +38,32 @@ namespace ByggFirman_Inc.Data
 
             modelBuilder.Entity<CustomerDocuments>()
                 .HasKey(x => new { x.CustomerId, x.DocumentId });
+
+            modelBuilder.Entity<Employee>()
+                .Property(e => e.HourlyWage)
+                .HasPrecision(8, 2);
+
+            modelBuilder.Entity<Document>()
+                .Property(d => d.HourlyRate)
+                .HasPrecision(8, 2);
+
+            modelBuilder.Entity<Document>()
+                .Property(d => d.Hours)
+                .HasPrecision(5, 2);
+
+            modelBuilder.Entity<For_Rent>()
+                .Property(f => f.HourlyRate)
+                .HasPrecision(8, 2);
+
+            modelBuilder.Entity<Info>()
+                .Property(i => i.TaxBracket)
+                .HasPrecision(5, 2);
+
+            modelBuilder.Entity<Service>()
+                .Property(s => s.HourlyRate)
+                .HasPrecision(8, 2);
+
+
         }
     }
 }

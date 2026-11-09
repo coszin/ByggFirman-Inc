@@ -1,6 +1,7 @@
 using ByggFirman_Inc.Components.Account.Pages;
 using ByggFirman_Inc.Components.Account.Pages.Manage;
-using ByggFirman_Inc.Data;
+using Infrastructure.Data;
+using Infrastructure.Identity;
 using Microsoft.AspNetCore.Antiforgery;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components.Authorization;
