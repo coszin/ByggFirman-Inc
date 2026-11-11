@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
-using Infrastructure.Repositories;
+using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.IRepository;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;

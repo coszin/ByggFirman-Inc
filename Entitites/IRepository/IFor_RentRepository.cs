@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Infrastructure.Repositories
+namespace Domain.IRepository
 {
     public interface IFor_RentRepository
     {

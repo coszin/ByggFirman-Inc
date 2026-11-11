@@ -1,9 +1,9 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Entities.IRepository;
+namespace Domain.IRepository;
 
 public interface IDepartmentRepository
 {
