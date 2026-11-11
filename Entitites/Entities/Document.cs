@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Entities.Entities;
+namespace Domain.Entities;
 
 public enum DOCUMENT_TYPE
 {

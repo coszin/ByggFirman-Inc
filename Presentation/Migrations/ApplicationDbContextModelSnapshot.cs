@@ -22,7 +22,7 @@ namespace Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Entities.Entities.Company", b =>
+            modelBuilder.Entity("Domain.Entities.Company", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -39,7 +39,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("companies");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Customer", b =>
+            modelBuilder.Entity("Domain.Entities.Customer", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -67,7 +67,42 @@ namespace Infrastructure.Migrations
                     b.ToTable("customers");
                 });
 
-            modelBuilder.Entity("Entities.Entities.CustomerDocuments", b =>
+            modelBuilder.Entity("Domain.Entities.CustomerComplaints", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CustomerId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsReviewed")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTime>("Resolved")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.ToTable("customerComplaints");
+                });
+
+            modelBuilder.Entity("Domain.Entities.CustomerDocuments", b =>
                 {
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
@@ -82,7 +117,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("CustomerDocuments");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Department", b =>
+            modelBuilder.Entity("Domain.Entities.Department", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -103,7 +138,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("departments");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Document", b =>
+            modelBuilder.Entity("Domain.Entities.Document", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -151,7 +186,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("documents");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Employee", b =>
+            modelBuilder.Entity("Domain.Entities.Employee", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -177,21 +212,16 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("RecrutmentDay")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("infoId")
-                        .HasColumnType("int");
-
                     b.HasKey("Id");
 
                     b.HasIndex("AspNetUser_Id");
 
                     b.HasIndex("DepartmentId");
 
-                    b.HasIndex("infoId");
-
                     b.ToTable("employees");
                 });
 
-            modelBuilder.Entity("Entities.Entities.For_Rent", b =>
+            modelBuilder.Entity("Domain.Entities.For_Rent", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -219,7 +249,28 @@ namespace Infrastructure.Migrations
                     b.ToTable("for_Rents");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Info", b =>
+            modelBuilder.Entity("Domain.Entities.Img", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ImageContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("ImgData")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("imgs");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Info", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -230,6 +281,9 @@ namespace Infrastructure.Migrations
                     b.Property<string>("BankInfo")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EmployeeId")
+                        .HasColumnType("int");
 
                     b.Property<string>("SocialSecurityNum")
                         .IsRequired()
@@ -244,10 +298,13 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("EmployeeId")
+                        .IsUnique();
+
                     b.ToTable("infos");
                 });
 
-            modelBuilder.Entity("Entities.Entities.LazyWorker", b =>
+            modelBuilder.Entity("Domain.Entities.LazyWorker", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -274,7 +331,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("lazyWorkers");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Service", b =>
+            modelBuilder.Entity("Domain.Entities.Service", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -299,7 +356,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("services");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Shift", b =>
+            modelBuilder.Entity("Domain.Entities.Shift", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -549,7 +606,7 @@ namespace Infrastructure.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("Entities.Entities.Customer", b =>
+            modelBuilder.Entity("Domain.Entities.Customer", b =>
                 {
                     b.HasOne("Infrastructure.Identity.ApplicationUser", null)
                         .WithMany()
@@ -557,7 +614,7 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.Company", "company")
+                    b.HasOne("Domain.Entities.Company", "company")
                         .WithMany("customers")
                         .HasForeignKey("CompanyID")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -566,15 +623,26 @@ namespace Infrastructure.Migrations
                     b.Navigation("company");
                 });
 
-            modelBuilder.Entity("Entities.Entities.CustomerDocuments", b =>
+            modelBuilder.Entity("Domain.Entities.CustomerComplaints", b =>
                 {
-                    b.HasOne("Entities.Entities.Customer", "customer")
+                    b.HasOne("Domain.Entities.Customer", "customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("customer");
+                });
+
+            modelBuilder.Entity("Domain.Entities.CustomerDocuments", b =>
+                {
+                    b.HasOne("Domain.Entities.Customer", "customer")
                         .WithMany("customerDocuments")
                         .HasForeignKey("CustomerId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.Document", "document")
+                    b.HasOne("Domain.Entities.Document", "document")
                         .WithMany("customerDocuments")
                         .HasForeignKey("DocumentId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -585,21 +653,21 @@ namespace Infrastructure.Migrations
                     b.Navigation("document");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Document", b =>
+            modelBuilder.Entity("Domain.Entities.Document", b =>
                 {
-                    b.HasOne("Entities.Entities.Employee", "employee")
+                    b.HasOne("Domain.Entities.Employee", "employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.For_Rent", "for_Rent")
+                    b.HasOne("Domain.Entities.For_Rent", "for_Rent")
                         .WithMany()
                         .HasForeignKey("For_RentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.Service", "service")
+                    b.HasOne("Domain.Entities.Service", "service")
                         .WithMany()
                         .HasForeignKey("ServiceId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -612,7 +680,7 @@ namespace Infrastructure.Migrations
                     b.Navigation("service");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Employee", b =>
+            modelBuilder.Entity("Domain.Entities.Employee", b =>
                 {
                     b.HasOne("Infrastructure.Identity.ApplicationUser", null)
                         .WithMany()
@@ -620,26 +688,29 @@ namespace Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.Department", "department")
+                    b.HasOne("Domain.Entities.Department", "department")
                         .WithMany("employees")
                         .HasForeignKey("DepartmentId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Entities.Entities.Info", "info")
-                        .WithMany()
-                        .HasForeignKey("infoId")
+                    b.Navigation("department");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Info", b =>
+                {
+                    b.HasOne("Domain.Entities.Employee", "employee")
+                        .WithOne("info")
+                        .HasForeignKey("Domain.Entities.Info", "EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("department");
-
-                    b.Navigation("info");
+                    b.Navigation("employee");
                 });
 
-            modelBuilder.Entity("Entities.Entities.LazyWorker", b =>
+            modelBuilder.Entity("Domain.Entities.LazyWorker", b =>
                 {
-                    b.HasOne("Entities.Entities.Employee", "employee")
+                    b.HasOne("Domain.Entities.Employee", "employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -648,9 +719,9 @@ namespace Infrastructure.Migrations
                     b.Navigation("employee");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Shift", b =>
+            modelBuilder.Entity("Domain.Entities.Shift", b =>
                 {
-                    b.HasOne("Entities.Entities.Employee", "employee")
+                    b.HasOne("Domain.Entities.Employee", "employee")
                         .WithMany()
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -761,24 +832,30 @@ namespace Infrastructure.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("Entities.Entities.Company", b =>
+            modelBuilder.Entity("Domain.Entities.Company", b =>
                 {
                     b.Navigation("customers");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Customer", b =>
+            modelBuilder.Entity("Domain.Entities.Customer", b =>
                 {
                     b.Navigation("customerDocuments");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Department", b =>
+            modelBuilder.Entity("Domain.Entities.Department", b =>
                 {
                     b.Navigation("employees");
                 });
 
-            modelBuilder.Entity("Entities.Entities.Document", b =>
+            modelBuilder.Entity("Domain.Entities.Document", b =>
                 {
                     b.Navigation("customerDocuments");
+                });
+
+            modelBuilder.Entity("Domain.Entities.Employee", b =>
+                {
+                    b.Navigation("info")
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }
