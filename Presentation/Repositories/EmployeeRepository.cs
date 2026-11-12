@@ -1,6 +1,7 @@
 ﻿using Domain.Entities;
 using Domain.IRepository;
 using Infrastructure.Data;
+using Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -14,6 +15,7 @@ public class EmployeeRepository : IEmployeeRepository
     public EmployeeRepository(ApplicationDbContext db)
     {
         _db = db;
+
     }
     public async Task CreateAsync(Employee employee)
     {
@@ -66,5 +68,21 @@ public class EmployeeRepository : IEmployeeRepository
     public async Task SaveChangesAsync()
     {
         await _db.SaveChangesAsync();
+    }
+
+    public async Task<List<EmployeeUserDto>> GetUsersByDepartment(int departmentId)
+    {
+        return await _db.employees
+            .Where(e => e.DepartmentId == departmentId)
+            .Join(_db.Users,
+                  e => e.AspNetUser_Id,
+                  u => u.Id,
+                  (e, u) => new EmployeeUserDto
+                  {
+                      Id = e.Id,
+                      UserName = u.UserName,
+                      Email = u.Email
+                  })
+            .ToListAsync();
     }
 }

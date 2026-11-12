@@ -9,6 +9,7 @@ namespace Domain.IRepository
         Task<bool> DeleteAsync(int id);
         Task<Employee> GetEmployeeByIdAsync(int id);
         Task<IEnumerable<Employee>> GetAllEmployeesAsync();
+        Task<List<EmployeeUserDto>> GetUsersByDepartment(int departmentId);
         Task SaveChangesAsync();
     }
 }
