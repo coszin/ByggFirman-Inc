@@ -4,7 +4,7 @@ using System.Reflection.Metadata.Ecma335;
 using System.Runtime.CompilerServices;
 using System.Text;
 
-namespace Entities.Entities
+namespace Domain.Entities
 {
     public class Customer
     {

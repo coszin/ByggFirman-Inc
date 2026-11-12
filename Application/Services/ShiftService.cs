@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces;
-using Entities.Entities;
-using Infrastructure.Repositories.Shifts;
+using Domain.Entities;
+using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Numerics;
@@ -20,6 +20,26 @@ namespace Application.Services
         public async Task CreateAsync(Shift shift)
         {
             await _shiftRepository.CreateAsync(shift);
+        }
+
+        public async Task<Shift> UpdateAsync(Shift shift)
+        {
+           return await _shiftRepository.UpdateAsync(shift);
+        }
+
+        public async Task<bool> DeleteAsync(int id) 
+        { 
+            return await _shiftRepository.DeleteAsync(id);
+        }
+
+        public async Task<Shift> GetShiftByEmployeeAsync(Employee employee)
+        {
+            return await _shiftRepository.GetShiftByEmployeeAsync(employee);
+        }
+
+        public async Task<IEnumerable<Shift>> GetAllShiftsAsync()
+        {
+            return await _shiftRepository.GetAllShiftsAsync();
         }
 
     }

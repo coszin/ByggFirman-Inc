@@ -1,5 +1,4 @@
-using Entities;
-using Entities.Entities;
+using Domain.Entities;
 using Infrastructure.Identity;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
@@ -26,6 +25,9 @@ namespace Infrastructure.Data
         public DbSet<CustomerDocuments> customerDocuments { get; set; }
 
 
+        public DbSet<Img> imgs { get; set; }
+        
+        
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
