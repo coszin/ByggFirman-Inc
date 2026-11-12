@@ -1,5 +1,6 @@
 using Domain.Entities;
 using Infrastructure.Identity;
+using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
@@ -7,18 +8,25 @@ namespace Infrastructure.Data
 {
     public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
     {
+        
+
+        //Har inte laggt in Img
         public DbSet<Employee> employees { get; set; }
         public DbSet<Customer> customers { get; set; }
         public DbSet<Document> documents { get; set; }
-        public DbSet<Company> companies { get; set; }
+        public DbSet<Company> Companies { get; set; }
         public DbSet<Department> departments { get; set; }
         public DbSet<For_Rent> for_Rents { get; set; }
         public DbSet<Info> infos { get; set; }
         public DbSet<LazyWorker> lazyWorkers { get; set; }
         public DbSet<Service> services { get; set; }
         public DbSet<Shift> shifts { get; set; }
-        public DbSet<Img> imgs { get; set; }
         public DbSet<CustomerComplaints> customerComplaints { get; set; }
+        public DbSet<CustomerDocuments> customerDocuments { get; set; }
+
+
+        public DbSet<Img> imgs { get; set; }
+        
         
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
