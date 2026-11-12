@@ -1,4 +1,4 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -8,11 +8,10 @@ namespace Application.Interfaces
     public interface ICustomerService
     {
         Task CreateAsync(Customer customer);
-        Task<Customer> GetByIdAsync(int id);
+        Task<Customer?> GetByIdAsync(int id);
         Task UpdateAsync(Customer customer);
-        Task <bool> DeleteAsync(int id);
-        Task<List<Customer>> GetAllAsync();
-        Task SaveChangesAsync();
+        Task<bool> DeleteAsync(int id);
+        Task<ICollection<Customer>> GetAllAsync();
 
     }
 }

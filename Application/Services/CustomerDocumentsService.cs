@@ -1,5 +1,6 @@
-﻿using Entities.Entities;
-using Infrastructure.Repositories;
+﻿using Application.Interfaces;
+using Domain.Entities;
+using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Reflection.Metadata;
@@ -7,7 +8,7 @@ using System.Text;
 
 namespace Application.Services
 {
-    public class CustomerDocumentsService
+    public class CustomerDocumentsService : ICustomerDocumentsService
     {
         private readonly ICustomerDocumentsRepository _customerDocumentsRepository;
 

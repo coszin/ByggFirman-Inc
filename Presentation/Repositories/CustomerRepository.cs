@@ -1,34 +1,48 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
+using Domain.IRepository;
 using Infrastructure.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class CustomerRepository (ApplicationDbContext db) : ICustomerRepository
+public class CustomerRepository : ICustomerRepository
 {
+    private readonly ApplicationDbContext _db;
+
+    public CustomerRepository(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task CreateAsync(Customer customer)
     {
-        db.customers.Add(customer);
-        await db.SaveChangesAsync();
+        _db.customers.Add(customer);
+        await _db.SaveChangesAsync();
     }
-    public async Task<Customer> GetByIdAsync(int id)
+    public async Task<Customer?> GetByIdAsync(int id)
     {
-        return await db.customers.FindAsync(id);
+        return await _db.customers.FindAsync(id);
     }
     public async Task UpdateAsync(Customer customer)
     {
-        db.customers.Update(customer);
-        await db.SaveChangesAsync();
+        _db.customers.Update(customer);
+        await _db.SaveChangesAsync();
     }
     public async Task DeleteAsync(int id)
     {
-        var customer = await db.customers.FindAsync(id);
+        var customer = await _db.customers.FindAsync(id);
         if (customer != null)
         {
-            db.customers.Remove(customer);
-            await db.SaveChangesAsync();
+            _db.customers.Remove(customer);
+            await _db.SaveChangesAsync();
         }
+    }
+
+    public async Task<ICollection<Customer>> GetAllAsync()
+    {
+        return await _db.customers.ToListAsync();
     }
 }

@@ -52,7 +52,7 @@ public class ServiceRepository : IServiceRepository
         return true;
     }
 
-    public async Task<Service> GetServiceAsync(int id)
+    public async Task<Service?> GetServiceAsync(int id)
     {
         return await _db.services
             .FirstOrDefaultAsync(s => s.Id == id);

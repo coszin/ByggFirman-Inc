@@ -1,5 +1,7 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
+using Domain.IRepository;
 using Infrastructure.Data;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design.Internal;
 using System;
 using System.Collections.Generic;
@@ -8,31 +10,49 @@ using System.Text;
 
 namespace Infrastructure.Repositories;
 
-public class CompanyRepository(ApplicationDbContext db) : ICompanyRepository
+public class CompanyRepository : ICompanyRepository
 {
+    private readonly ApplicationDbContext _db;
+
+    public CompanyRepository(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task CreateAsync(Company company)
     {
-        db.Companies.Add(company);
-        await db.SaveChangesAsync();
+        _db.Companies.Add(company);
+        await _db.SaveChangesAsync();
     }
 
     public async Task<Company> GetByIdAsync(int id)
     {
-        return await db.Companies.FindAsync(id);
+        return await _db.Companies.FindAsync(id);
     }
 
     public async Task UpdateAsync(Company company)
     {
-        db.Companies.Update(company);
-        await db.SaveChangesAsync();
+        _db.Companies.Update(company);
+        await _db.SaveChangesAsync();
     }
-    public async Task DeleteAsync(Company company)
+    public async Task<bool> DeleteAsync(Company company)
     {
-        var Company = await db.Companies.FindAsync(company.Id);
+        var Company = await _db.Companies.FindAsync(company.Id);
         if (company != null)
         {
-            db.Companies.Remove(company);
-            await db.SaveChangesAsync();
+            _db.Companies.Remove(company);
+            await _db.SaveChangesAsync();
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
+
+    public async Task<List<Company>> GetAllAsync()
+    {
+        return await _db.Companies.ToListAsync();
+    }
+
 }

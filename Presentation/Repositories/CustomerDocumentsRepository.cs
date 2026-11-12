@@ -1,4 +1,5 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
+using Domain.IRepository;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,32 +8,39 @@ using System.Text;
 
 namespace Infrastructure.Repositories;
 
-public class CustomerDocumentsRepository (ApplicationDbContext db) : ICustomerDocumentsRepository
+public class CustomerDocumentsRepository : ICustomerDocumentsRepository
 {
+    private readonly ApplicationDbContext _db;
+
+    public CustomerDocumentsRepository(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task CreateAsync(CustomerDocuments customerDocument)
     {
-        db.customerDocuments.Add(customerDocument);
-        await db.SaveChangesAsync();
+        _db.customerDocuments.Add(customerDocument);
+        await _db.SaveChangesAsync();
     }
 
     public async Task<CustomerDocuments> GetByIdAsync(int customerId, int documentId)
     {
-        return await db.customerDocuments.FindAsync(customerId, documentId);
+        return await _db.customerDocuments.FindAsync(customerId, documentId);
     }
 
     public async Task UpdateAsync(CustomerDocuments customerDocument)
     {
-        db.customerDocuments.Update(customerDocument);
-        await db.SaveChangesAsync();
+        _db.customerDocuments.Update(customerDocument);
+        await _db.SaveChangesAsync();
     }
 
     public async Task <bool> DeleteAsync(int customerId, int documentId)
     {
-        var document = await db.customerDocuments.FindAsync(customerId, documentId);
+        var document = await _db.customerDocuments.FindAsync(customerId, documentId);
         if (document != null)
         {
-            db.customerDocuments.Remove(document);
-            await db.SaveChangesAsync();
+            _db.customerDocuments.Remove(document);
+            await _db.SaveChangesAsync();
             return true;
         }
         return false;
@@ -40,10 +48,10 @@ public class CustomerDocumentsRepository (ApplicationDbContext db) : ICustomerDo
 
     public async Task<List<CustomerDocuments>> GetAllAsync(int customerId)
     {
-        return await db.customerDocuments.Where(d => d.CustomerId == customerId).ToListAsync();
+        return await _db.customerDocuments.Where(d => d.CustomerId == customerId).ToListAsync();
     }
     public async Task SaveChangesAsync()
     {
-        await db.SaveChangesAsync();
+        await _db.SaveChangesAsync();
     }
 }

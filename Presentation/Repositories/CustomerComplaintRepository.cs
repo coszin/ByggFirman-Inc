@@ -1,4 +1,5 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
+using Domain.IRepository;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,43 +8,50 @@ using System.Text;
 
 namespace Infrastructure.Repositories;
 
-public class CustomerComplaintsRepository(ApplicationDbContext db) : ICustomerComplaintsRepository
+public class CustomerComplaintsRepository : ICustomerComplaintsRepository
 {
+    private readonly ApplicationDbContext _db;
+
+    public CustomerComplaintsRepository(ApplicationDbContext db)
+    {
+        _db = db;
+    }
+
     public async Task CreateAsync(CustomerComplaints customerComplaint)
     {
-        db.customerComplaints.Add(customerComplaint);
-        await db.SaveChangesAsync();
+        _db.customerComplaints.Add(customerComplaint);
+        await _db.SaveChangesAsync();
     }
 
     public async Task<CustomerComplaints> GetByIdAsync(int id)
     {
-        return await db.customerComplaints.FindAsync(id);
+        return await _db.customerComplaints.FindAsync(id);
     }
 
     public async Task UpdateAsync(CustomerComplaints customerComplaint)
     {
-        db.customerComplaints.Update(customerComplaint);
-        await db.SaveChangesAsync();
+        _db.customerComplaints.Update(customerComplaint);
+        await _db.SaveChangesAsync();
     }
 
     public async Task <bool> DeleteAsync(int id)
     {
-        var complaint = await db.customerComplaints.FindAsync(id);
+        var complaint = await _db.customerComplaints.FindAsync(id);
         if (complaint != null)
         {
-            db.customerComplaints.Remove(complaint);
-            await db.SaveChangesAsync();
+            _db.customerComplaints.Remove(complaint);
+            await _db.SaveChangesAsync();
             return true;
         }
         return false;
     }
     public async Task<List<CustomerComplaints>> GetAllAsync()
     {
-        return await db.customerComplaints.ToListAsync();
+        return await _db.customerComplaints.ToListAsync();
     }
     public async Task SaveChangesAsync()
     {
-        await db.SaveChangesAsync();
+        await _db.SaveChangesAsync();
     }
 
 

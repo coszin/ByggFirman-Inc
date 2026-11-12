@@ -1,16 +1,15 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
 
-namespace Infrastructure.Repositories
+namespace Domain.IRepository
 {
     public interface ICompanyRepository
     {
         Task CreateAsync(Company company);
         Task<Company> GetByIdAsync(int id);
         Task UpdateAsync(Company company);
-        Task <bool> DeleteAsync(int id);
+        Task <bool> DeleteAsync(Company company);
 
         Task<List<Company>> GetAllAsync();
-        Task SaveChangesAsync();
 
     }
 }

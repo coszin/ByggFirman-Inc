@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces;
-using Entities.Entities;
-using Infrastructure.Repositories;
+using Domain.Entities;
+using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -27,25 +27,21 @@ namespace Application.Services
         {
             await _companyRepository.UpdateAsync(company);
         }
-        public async Task <bool> DeleteAsync(int id)
+        public async Task<bool> DeleteAsync(Company company)
         {
-            var company = await _companyRepository.GetByIdAsync(id);
+            //var company = await _companyRepository.GetByIdAsync(_company.Id);
             if (company != null)
             {
-                await _companyRepository.DeleteAsync(id);
+                await _companyRepository.DeleteAsync(company);
                 return true;
             }
-            return false;
+                return false;
             }
         
 
       public async Task<IEnumerable<Company>> GetAllAsync()
         {
             return await _companyRepository.GetAllAsync();
-        }
-        public async Task SaveChangesAsync()
-        {
-            await _companyRepository.SaveChangesAsync();
         }
     }
 }

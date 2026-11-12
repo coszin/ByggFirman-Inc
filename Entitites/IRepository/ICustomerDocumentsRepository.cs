@@ -1,6 +1,6 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
 
-namespace Infrastructure.Repositories
+namespace Domain.IRepository
 {
     public interface ICustomerDocumentsRepository
     {

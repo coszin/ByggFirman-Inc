@@ -1,55 +1,50 @@
-﻿using Entities.Entities;
-using Infrastructure.Repositories;
-
+﻿using Application.Interfaces;
+using Domain.Entities;
+using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Application.Services
 {
-    public class CustomerService
+    public class CustomerService : ICustomerService
     {
-        private readonly ICustomerRepository _customerRepository;
+        private readonly ICustomerRepository _repository;
 
         public CustomerService(ICustomerRepository customerRepository)
         {
-            _customerRepository = customerRepository;
+            _repository = customerRepository;
         }
 
         public async Task CreateAsync(Customer customer)
         {
-            await _customerRepository.CreateAsync(customer);
+            await _repository.CreateAsync(customer);
         }
 
-        public async Task<Customer> GetByIdAsync(int id)
+        public async Task<Customer?> GetByIdAsync(int id)
         {
-            return await _customerRepository.GetByIdAsync(id);
+            return await _repository.GetByIdAsync(id);
         }
 
         public async Task UpdateAsync(Customer customer)
         {
-            await _customerRepository.UpdateAsync(customer);
+            await _repository.UpdateAsync(customer);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            var customer = await _customerRepository.GetByIdAsync(id);
+            var customer = await _repository.GetByIdAsync(id);
             if (customer != null)
             {
-                await _customerRepository.DeleteAsync(id);
+                await _repository.DeleteAsync(id);
                 return true;
             }
             return false;
         }
 
-        public async Task<List<Customer>> GetAllAsync()
+        public async Task<ICollection<Customer>> GetAllAsync()
         {
-            return await _customerRepository.GetAllAsync();
-        }
-
-        public async Task SaveChangesAsync()
-        {
-            await _customerRepository.SaveChangesAsync();
+            return await _repository.GetAllAsync();
         }
     }
 }

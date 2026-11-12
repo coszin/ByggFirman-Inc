@@ -1,4 +1,4 @@
-﻿using Entities.Entities;
+﻿using Domain.Entities;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -10,8 +10,7 @@ namespace Application.Interfaces
         Task CreateAsync(Company company);
         Task<Company> GetByIdAsync(int id);
         Task UpdateAsync(Company company);
-        Task <bool> DeleteAsync(int id);
+        Task <bool> DeleteAsync(Company company);
         Task <IEnumerable<Company>> GetAllAsync();
-        Task SaveChangesAsync();
     }
 }
