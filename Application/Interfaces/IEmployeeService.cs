@@ -2,7 +2,7 @@
 
 namespace Application.Interfaces
 {
-    public interface IEmpolyeeService
+    public interface IEmployeeService
     {
         Task CreateAsync(Employee employee);
         Task<Employee> UpdateAsync(Employee employee);

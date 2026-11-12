@@ -7,10 +7,10 @@ using System.Text;
 
 namespace Application.Services
 {
-    public class EmpolyeeService : IEmpolyeeService
+    public class EmployeeService : IEmployeeService
     {
         private readonly IEmployeeRepository _iEmployeeRepository;
-        public EmpolyeeService(IEmployeeRepository iEmployeeRepository)
+        public EmployeeService(IEmployeeRepository iEmployeeRepository)
         {
             _iEmployeeRepository = iEmployeeRepository;
         }
