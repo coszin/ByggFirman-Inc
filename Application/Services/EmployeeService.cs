@@ -1,5 +1,6 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
+using Domain.DtoModels;
 using Domain.IRepository;
 using System;
 using System.Collections.Generic;
@@ -37,6 +38,16 @@ namespace Application.Services
         public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
         {
             return await _iEmployeeRepository.GetAllEmployeesAsync();
+        }
+        
+        public async Task<IEnumerable<EmployeeUserDto>> GetUsersByDepartment(int departmentId)
+        {
+            return await _iEmployeeRepository.GetUsersByDepartment(departmentId);
+        }
+        
+        public async Task<IEnumerable<EmployeeUserDto>> GetAllUsersByDepartment()
+        {
+            return await _iEmployeeRepository.GetAllUsersByDepartment();
         }
 
         public async Task SaveChangesAsync()

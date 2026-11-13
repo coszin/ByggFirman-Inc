@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.DtoModels;
 
 namespace Domain.IRepository
 {
@@ -10,6 +11,7 @@ namespace Domain.IRepository
         Task<Employee> GetEmployeeByIdAsync(int id);
         Task<IEnumerable<Employee>> GetAllEmployeesAsync();
         Task<List<EmployeeUserDto>> GetUsersByDepartment(int departmentId);
+        Task<List<EmployeeUserDto>> GetAllUsersByDepartment();
         Task SaveChangesAsync();
     }
 }

@@ -1,4 +1,5 @@
 ﻿using Domain.Entities;
+using Domain.DtoModels;
 using Domain.IRepository;
 using Infrastructure.Data;
 using Infrastructure.Identity;
@@ -74,6 +75,21 @@ public class EmployeeRepository : IEmployeeRepository
     {
         return await _db.employees
             .Where(e => e.DepartmentId == departmentId)
+            .Join(_db.Users,
+                  e => e.AspNetUser_Id,
+                  u => u.Id,
+                  (e, u) => new EmployeeUserDto
+                  {
+                      Id = e.Id,
+                      UserName = u.UserName,
+                      Email = u.Email
+                  })
+            .ToListAsync();
+    }
+   
+    public async Task<List<EmployeeUserDto>> GetAllUsersByDepartment()
+    {
+        return await _db.employees
             .Join(_db.Users,
                   e => e.AspNetUser_Id,
                   u => u.Id,
