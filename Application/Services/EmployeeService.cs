@@ -45,9 +45,9 @@ namespace Application.Services
             return await _iEmployeeRepository.GetUsersByDepartment(departmentId);
         }
         
-        public async Task<IEnumerable<EmployeeUserDto>> GetAllUsersByDepartment()
+        public async Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
         {
-            return await _iEmployeeRepository.GetAllUsersByDepartment();
+            return await _iEmployeeRepository.GetTaxbracketsAndSalary(employee);
         }
 
         public async Task SaveChangesAsync()

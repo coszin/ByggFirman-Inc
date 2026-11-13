@@ -9,8 +9,8 @@ public class Info
     public int Id { get; set; }
     public string BankInfo { get; set; } = string.Empty;
     public decimal TaxBracket { get; set; }
-    public double VacationDays { get; set; }
     public string SocialSecurityNum { get; set; } = string.Empty;
+    public double VacationDays { get; set; }
 
     //Navigation Props
     public Employee employee { get; set; } = null!;

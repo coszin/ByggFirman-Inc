@@ -10,8 +10,8 @@ namespace Application.Interfaces
         Task<bool> DeleteAsync(int id);
         Task<Employee> GetEmployeeByIdAsync(int id);
         Task<IEnumerable<Employee>> GetAllEmployeesAsync();
-        Task<IEnumerable<EmployeeUserDto>> GetAllUsersByDepartment();
         Task<IEnumerable<EmployeeUserDto>> GetUsersByDepartment(int departmentId);
+        Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee);
         Task SaveChangesAsync();
     }
 }

@@ -86,19 +86,20 @@ public class EmployeeRepository : IEmployeeRepository
                   })
             .ToListAsync();
     }
-   
-    public async Task<List<EmployeeUserDto>> GetAllUsersByDepartment()
+
+    public async Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
     {
         return await _db.employees
-            .Join(_db.Users,
-                  e => e.AspNetUser_Id,
-                  u => u.Id,
-                  (e, u) => new EmployeeUserDto
-                  {
-                      Id = e.Id,
-                      UserName = u.UserName,
-                      Email = u.Email
-                  })
+            .Where(e => e.Id == employee.Id)
+            .Join(_db.infos,
+                e => e.info.Id,
+                i => i.Id,
+                (e, i) => new EmployeeSalaryInfo
+                {
+                    TaxBracket = i.TaxBracket,
+                    BankInfo = i.BankInfo,
+                    HourlyWage = e.HourlyWage
+                })
             .ToListAsync();
     }
 }
