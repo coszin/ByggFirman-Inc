@@ -3,10 +3,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Infrastructure.Identity
-{
-    public class ApplicationRole : IdentityRole
-    {
+namespace Infrastructure.Identity;
 
-    }
+public class ApplicationRole : IdentityRole
+{
+
 }

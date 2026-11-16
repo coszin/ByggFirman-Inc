@@ -3,15 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Interfaces
+namespace Application.Interfaces;
+
+public interface ICustomerDocumentsService
 {
-    public interface ICustomerDocumentsService
-    {
-        Task CreateAsync(CustomerDocuments customerDocument);
-        Task<CustomerDocuments> GetByIdAsync(int customerId, int documentId);
-        Task UpdateAsync(CustomerDocuments customerDocument);
-        Task <bool> DeleteAsync(int customerId, int documentId);
-        Task<List<CustomerDocuments>> GetAllAsync(int customerId);
-        Task SaveChangesAsync();
-    }
+    Task CreateAsync(CustomerDocuments customerDocument);
+    Task<CustomerDocuments> GetByIdAsync(int customerId, int documentId);
+    Task UpdateAsync(CustomerDocuments customerDocument);
+    Task <bool> DeleteAsync(int customerId, int documentId);
+    Task<List<CustomerDocuments>> GetAllAsync(int customerId);
+    Task SaveChangesAsync();
 }

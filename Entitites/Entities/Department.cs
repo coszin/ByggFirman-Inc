@@ -2,15 +2,14 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Domain.Entities
-{
-    public class Department
-    {
-        public int Id { get; set; }
-        public required string Name { get; set; }
-        public string WorkTask { get; set; } = string.Empty;
+namespace Domain.Entities;
 
-        //Navigation Props
-        public ICollection<Employee> employees { get; set; } = new List<Employee>();
-    }
+public class Department
+{
+    public int Id { get; set; }
+    public required string Name { get; set; }
+    public string WorkTask { get; set; } = string.Empty;
+
+    //Navigation Props
+    public ICollection<Employee> employees { get; set; } = new List<Employee>();
 }

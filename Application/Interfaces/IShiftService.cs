@@ -1,13 +1,12 @@
 ﻿using Domain.Entities;
 
-namespace Application.Interfaces
+namespace Application.Interfaces;
+
+public interface IShiftService
 {
-    public interface IShiftService
-    {
-        Task CreateAsync(Shift shift);
-        Task<Shift> UpdateAsync(Shift shift);
-        Task<bool> DeleteAsync(int id);
-        Task<Shift> GetShiftByEmployeeAsync(Employee employee);
-        Task<IEnumerable<Shift>> GetAllShiftsAsync();
-    }
+    Task CreateAsync(Shift shift);
+    Task<Shift> UpdateAsync(Shift shift);
+    Task<bool> DeleteAsync(int id);
+    Task<Shift> GetShiftByEmployeeAsync(Employee employee);
+    Task<IEnumerable<Shift>> GetAllShiftsAsync();
 }

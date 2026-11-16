@@ -1,4 +1,5 @@
-﻿using Domain.Entities;
+﻿using Application.DTOs;
+using Domain.Entities;
 
 namespace Application.Interfaces
 {
@@ -8,6 +9,6 @@ namespace Application.Interfaces
         Task<Service> UpdateAsync(Service service);
         Task<bool> DeleteAsync(int id);
         Task<Service> GetServiceAsync(int id);
-        Task<IEnumerable<Service>> GetAllServicesAsync();
+        Task<List<ServiceDto>> GetAllServicesAsync();
     }
 }
