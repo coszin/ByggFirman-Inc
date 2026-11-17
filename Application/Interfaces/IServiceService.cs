@@ -5,10 +5,10 @@ namespace Application.Interfaces
 {
     public interface IServiceService
     {
-        Task CreateAsync(Service service);
-        Task<Service> UpdateAsync(Service service);
+        Task CreateAsync(CreateServiceDto service);
+        Task<ServiceDto?> UpdateAsync(ServiceDto dto);
         Task<bool> DeleteAsync(int id);
-        Task<Service> GetServiceAsync(int id);
+        Task<ServiceDto?> GetServiceAsync(int id);
         Task<List<ServiceDto>> GetAllServicesAsync();
     }
 }
