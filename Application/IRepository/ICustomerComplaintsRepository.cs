@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 
-namespace Domain.IRepository
+namespace Application.IRepository
 {
     public interface ICustomerComplaintsRepository
     {

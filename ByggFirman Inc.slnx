@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="Application/Application.csproj" Id="7e3b7771-d403-42d0-8018-284810db696b" />
   <Project Path="ByggFirman Inc/ByggFirman Inc.csproj" />
-  <Project Path="Entitites/Domain.csproj" />
+  <Project Path="Domain2/Domain.csproj" Id="8fcf523e-dddf-4362-ba94-91c82e0d0f0c" />
+  <Project Path="Entitites/DomainOld.csproj" />
   <Project Path="Presentation/Infrastructure.csproj" />
 </Solution>

@@ -1,10 +1,10 @@
 ﻿using Application.Interfaces;
 using Domain.Entities;
 using Domain.DtoModels;
-using Domain.IRepository;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Application.IRepository;
 
 namespace Application.Services
 {
