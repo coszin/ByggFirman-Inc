@@ -1,0 +1,21 @@
+﻿@* @page "/productsServicesHome"
+@inject IFor_RentService RentService
+@inject IServiceService Services
+
+<PageTitle>Products and Services</PageTitle>
+
+<h3>ProductServiceHome</h3>
+
+
+
+@code {
+	// private List<Rent_Service?> products;
+	// private List<Service?> services;
+
+	protected override async Task OnInitializedAsync()
+	{
+		products = await For_RentService.GetAllFor_RentAsync();
+		services = await ServiceService.GetAllServicesAsync();
+	}
+}
+ *@
