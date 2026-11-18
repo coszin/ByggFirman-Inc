@@ -19,9 +19,9 @@ public static class MappingExtensions
         };
     }
 
-    public static ForRentDto ToDto(this For_Rent forRent)
+    public static For_RentDto ToDto(this For_Rent forRent)
     {
-        return new ForRentDto
+        return new For_RentDto
         {
             Id = forRent.Id,
             Name = forRent.Name,

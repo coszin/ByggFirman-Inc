@@ -1,12 +1,15 @@
-﻿using Domain.Entities;
+﻿using Application.CreateDTO;
+using Application.DTOs;
+using Domain.Entities;
 
 namespace Application.Interfaces;
 
 public interface IShiftService
 {
-    Task CreateAsync(Shift shift);
-    Task<Shift> UpdateAsync(Shift shift);
+    Task CreateAsync(CreateShiftDto dto);
+    Task<ShiftDto> UpdateAsync(ShiftDto dto);
     Task<bool> DeleteAsync(int id);
-    Task<Shift> GetShiftByEmployeeAsync(Employee employee);
-    Task<IEnumerable<Shift>> GetAllShiftsAsync();
+    Task<List<ShiftDto>> GetShiftByEmployeeAsync(int employeeId);
+    Task<ShiftDto?> GetShiftAsync(int id);
+    Task<IEnumerable<ShiftDto>> GetAllShiftsAsync();
 }

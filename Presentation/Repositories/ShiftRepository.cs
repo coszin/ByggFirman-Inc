@@ -16,6 +16,17 @@ public class ShiftRepository : IShiftRepository
     {
         _db = db;
     }
+    public async Task<IEnumerable<Shift>> GetAllShiftsAsync()
+    {
+        return await _db.shifts .ToListAsync();
+    }
+
+    public async Task<Shift> GetShiftAsync(int id)
+    {
+        return await _db.shifts
+            .FirstOrDefaultAsync(s => s.Id == id);
+    }
+
     public async Task CreateAsync(Shift shift)
     {
         _db.shifts.Add(shift);
@@ -55,15 +66,11 @@ public class ShiftRepository : IShiftRepository
         return true;
     }
 
-    public async Task<Shift> GetShiftByEmployeeAsync(Employee employee)
+    public async Task<List<Shift>> GetShiftByEmployeeAsync(int employeeId)
     {
         return await _db.shifts
-            .Include(s => s.EmployeeId)
-            .FirstOrDefaultAsync(s => s.EmployeeId == employee.Id);
+            .Where(s => s.EmployeeId == employeeId)
+            .ToListAsync();
     }
 
-    public async Task<IEnumerable<Shift>> GetAllShiftsAsync()
-    {
-        return await _db.shifts .ToListAsync();
-    }
 }

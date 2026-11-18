@@ -61,7 +61,7 @@ public class EmployeeRepository : IEmployeeRepository
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 
-    public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
+    public async Task<List<Employee>> GetAllEmployeesAsync()
     {
         return await _db.employees.ToListAsync();
     }
@@ -87,7 +87,7 @@ public class EmployeeRepository : IEmployeeRepository
             .ToListAsync();
     }
 
-    public async Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
+    public async Task<List<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
     {
         return await _db.employees
             .Where(e => e.Id == employee.Id)
