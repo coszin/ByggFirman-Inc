@@ -1,5 +1,5 @@
 ﻿using Domain.Entities;
-using Domain.IRepository;
+using Application.IRepository;
 using Infrastructure.Data;
 using System;
 using System.Collections.Generic;

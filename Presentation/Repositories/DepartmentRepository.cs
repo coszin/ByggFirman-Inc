@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Domain.Entities;
-using Domain.IRepository;
+using Application.IRepository;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 

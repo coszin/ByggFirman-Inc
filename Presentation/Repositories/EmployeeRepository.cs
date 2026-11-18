@@ -1,6 +1,6 @@
 ﻿using Domain.Entities;
 using Domain.DtoModels;
-using Domain.IRepository;
+using Application.IRepository;
 using Infrastructure.Data;
 using Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;

@@ -36,7 +36,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("companies");
+                    b.ToTable("companies", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Customer", b =>
@@ -64,7 +64,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("CompanyID");
 
-                    b.ToTable("customers");
+                    b.ToTable("customers", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.CustomerComplaints", b =>
@@ -99,7 +99,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("CustomerId");
 
-                    b.ToTable("customerComplaints");
+                    b.ToTable("customerComplaints", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.CustomerDocuments", b =>
@@ -114,7 +114,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("DocumentId");
 
-                    b.ToTable("CustomerDocuments");
+                    b.ToTable("CustomerDocuments", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Department", b =>
@@ -135,7 +135,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("departments");
+                    b.ToTable("departments", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Document", b =>
@@ -183,7 +183,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("ServiceId");
 
-                    b.ToTable("documents");
+                    b.ToTable("documents", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Employee", b =>
@@ -218,7 +218,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("DepartmentId");
 
-                    b.ToTable("employees");
+                    b.ToTable("employees", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.For_Rent", b =>
@@ -246,7 +246,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("for_Rents");
+                    b.ToTable("for_Rents", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Img", b =>
@@ -267,7 +267,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("imgs");
+                    b.ToTable("imgs", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Info", b =>
@@ -301,7 +301,7 @@ namespace Infrastructure.Migrations
                     b.HasIndex("EmployeeId")
                         .IsUnique();
 
-                    b.ToTable("infos");
+                    b.ToTable("infos", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.LazyWorker", b =>
@@ -328,7 +328,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.ToTable("lazyWorkers");
+                    b.ToTable("lazyWorkers", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Service", b =>
@@ -353,7 +353,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("services");
+                    b.ToTable("services", (string)null);
                 });
 
             modelBuilder.Entity("Domain.Entities.Shift", b =>
@@ -383,7 +383,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("EmployeeId");
 
-                    b.ToTable("shifts");
+                    b.ToTable("shifts", (string)null);
                 });
 
             modelBuilder.Entity("Infrastructure.Identity.ApplicationUser", b =>
@@ -794,7 +794,7 @@ namespace Infrastructure.Migrations
 
                             b1.HasKey("IdentityUserPasskeyCredentialId");
 
-                            b1.ToTable("AspNetUserPasskeys");
+                            b1.ToTable("AspNetUserPasskeys", (string)null);
 
                             b1
                                 .ToJson("Data")
