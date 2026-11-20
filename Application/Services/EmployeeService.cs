@@ -10,49 +10,49 @@ namespace Application.Services
 {
     public class EmployeeService : IEmployeeService
     {
-        private readonly IEmployeeRepository _iEmployeeRepository;
-        public EmployeeService(IEmployeeRepository iEmployeeRepository)
+        private readonly IEmployeeRepository _repository;
+        public EmployeeService(IEmployeeRepository repository)
         {
-            _iEmployeeRepository = iEmployeeRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(Employee employee)
         {
-            await _iEmployeeRepository.CreateAsync(employee);
+            await _repository.CreateAsync(employee);
         }
         public async Task<Employee> UpdateAsync(Employee employee)
         {
-            return await _iEmployeeRepository.UpdateAsync(employee);
+            return await _repository.UpdateAsync(employee);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _iEmployeeRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<Employee> GetEmployeeByIdAsync(int id)
         {
-            return await _iEmployeeRepository.GetEmployeeByIdAsync(id);
+            return await _repository.GetEmployeeByIdAsync(id);
         }
 
         public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
         {
-            return await _iEmployeeRepository.GetAllEmployeesAsync();
+            return await _repository.GetAllEmployeesAsync();
         }
         
         public async Task<IEnumerable<EmployeeUserDto>> GetUsersByDepartment(int departmentId)
         {
-            return await _iEmployeeRepository.GetUsersByDepartment(departmentId);
+            return await _repository.GetUsersByDepartment(departmentId);
         }
         
         public async Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
         {
-            return await _iEmployeeRepository.GetTaxbracketsAndSalary(employee);
+            return await _repository.GetTaxbracketsAndSalary(employee);
         }
 
         public async Task SaveChangesAsync()
         {
-            await _iEmployeeRepository.SaveChangesAsync();
+            await _repository.SaveChangesAsync();
         }
 
     }

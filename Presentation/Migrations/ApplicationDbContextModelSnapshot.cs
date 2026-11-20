@@ -36,7 +36,7 @@ namespace Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("companies");
+                    b.ToTable("Companies");
                 });
 
             modelBuilder.Entity("Domain.Entities.Customer", b =>
@@ -114,7 +114,7 @@ namespace Infrastructure.Migrations
 
                     b.HasIndex("DocumentId");
 
-                    b.ToTable("CustomerDocuments");
+                    b.ToTable("customerDocuments");
                 });
 
             modelBuilder.Entity("Domain.Entities.Department", b =>

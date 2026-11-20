@@ -9,34 +9,34 @@ namespace Application.Services
 {
     public class CustomerComplaintsService : ICustomerComplaintsService
     {
-        private readonly ICustomerComplaintsRepository _customerComplaintsRepository;
+        private readonly ICustomerComplaintsRepository _repository;
 
-        public CustomerComplaintsService(ICustomerComplaintsRepository customerComplaintsRepository)
+        public CustomerComplaintsService(ICustomerComplaintsRepository repository)
         {
-            _customerComplaintsRepository = customerComplaintsRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(CustomerComplaints customerComplaint)
         {
-            await _customerComplaintsRepository.CreateAsync(customerComplaint);
+            await _repository.CreateAsync(customerComplaint);
         }
 
         public async Task<CustomerComplaints> GetByIdAsync(int id)
         {
-            return await _customerComplaintsRepository.GetByIdAsync(id);
+            return await _repository.GetByIdAsync(id);
         }
 
         public async Task UpdateAsync(CustomerComplaints customerComplaint)
         {
-            await _customerComplaintsRepository.UpdateAsync(customerComplaint);
+            await _repository.UpdateAsync(customerComplaint);
         }
 
         public async Task <bool> DeleteAsync(int id)
         {
-            var complaint = await _customerComplaintsRepository.GetByIdAsync(id);
+            var complaint = await _repository.GetByIdAsync(id);
             if (complaint != null)
             {
-                await _customerComplaintsRepository.DeleteAsync(complaint.Id);
+                await _repository.DeleteAsync(complaint.Id);
                 return true;
             }
             return false;
@@ -44,12 +44,12 @@ namespace Application.Services
 
         public async Task<List<CustomerComplaints>> GetAllAsync()
         {
-            return await _customerComplaintsRepository.GetAllAsync();
+            return await _repository.GetAllAsync();
         }
 
         public async Task SaveChangesAsync()
         {
-            await _customerComplaintsRepository.SaveChangesAsync();
+            await _repository.SaveChangesAsync();
         }
 
     }

@@ -10,34 +10,34 @@ namespace Application.Services
 {
     public class CustomerDocumentsService : ICustomerDocumentsService
     {
-        private readonly ICustomerDocumentsRepository _customerDocumentsRepository;
+        private readonly ICustomerDocumentsRepository _repository;
 
-        public CustomerDocumentsService(ICustomerDocumentsRepository customerDocumentsRepository)
+        public CustomerDocumentsService(ICustomerDocumentsRepository repository)
         {
-            _customerDocumentsRepository = customerDocumentsRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(CustomerDocuments customerDocument)
         {
-            await _customerDocumentsRepository.CreateAsync(customerDocument);
+            await _repository.CreateAsync(customerDocument);
         }
 
         public async Task<CustomerDocuments> GetByIdAsync(int customerId, int documentId)
         {
-            return await _customerDocumentsRepository.GetByIdAsync(customerId, documentId);
+            return await _repository.GetByIdAsync(customerId, documentId);
         }
 
         public async Task UpdateAsync(CustomerDocuments customerDocument)
         {
-            await _customerDocumentsRepository.UpdateAsync(customerDocument);
+            await _repository.UpdateAsync(customerDocument);
         }
 
         public async Task <bool> DeleteAsync(int customerId, int documentId)
         {
-            var document = await _customerDocumentsRepository.GetByIdAsync(customerId, documentId);
+            var document = await _repository.GetByIdAsync(customerId, documentId);
             if (document != null)
             {
-                await _customerDocumentsRepository.DeleteAsync(customerId, documentId);
+                await _repository.DeleteAsync(customerId, documentId);
                 return true;
             }
             return false;
@@ -45,12 +45,12 @@ namespace Application.Services
 
         public async Task<List<CustomerDocuments>> GetAllAsync(int customerId)
         {
-            return await _customerDocumentsRepository.GetAllAsync(customerId);
+            return await _repository.GetAllAsync(customerId);
         }
 
         public async Task SaveChangesAsync()
         {
-            await _customerDocumentsRepository.SaveChangesAsync();
+            await _repository.SaveChangesAsync();
         }
     }
 }

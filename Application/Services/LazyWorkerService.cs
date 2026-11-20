@@ -9,34 +9,34 @@ namespace Application.Services
 {
     public class LazyWorkerService : ILazyWorkerService
     {
-        private readonly ILazyWorkerRepository _lazyWorkerRepository;
-        public LazyWorkerService(ILazyWorkerRepository lazyWorkerRepository)
+        private readonly ILazyWorkerRepository _repository;
+        public LazyWorkerService(ILazyWorkerRepository repository)
         {
-            _lazyWorkerRepository = lazyWorkerRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(LazyWorker lazyWorker)
         {
-            await _lazyWorkerRepository.CreateAsync(lazyWorker);
+            await _repository.CreateAsync(lazyWorker);
         }
         public async Task<LazyWorker> UpdateAsync(LazyWorker lazyWorker)
         {
-            return await _lazyWorkerRepository.UpdateAsync(lazyWorker);
+            return await _repository.UpdateAsync(lazyWorker);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _lazyWorkerRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<LazyWorker> GetlazyWorkerByEmployeeAsync(Employee employee)
         {
-            return await _lazyWorkerRepository.GetlazyWorkerByEmployeeAsync(employee);
+            return await _repository.GetlazyWorkerByEmployeeAsync(employee);
         }
 
         public async Task<IEnumerable<LazyWorker>> GetAllLazyWorkersAsync()
         {
-            return await _lazyWorkerRepository.GetAllLazyWorkersAsync();
+            return await _repository.GetAllLazyWorkersAsync();
         }
 
     }

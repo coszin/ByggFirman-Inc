@@ -8,34 +8,34 @@ namespace Application.Services
 {
     public class For_RentService : IFor_RentService
     {
-        private readonly IFor_RentRepository _iFor_RentRepository;
-        public For_RentService(IFor_RentRepository iFor_RentRepository)
+        private readonly IFor_RentRepository _repository;
+        public For_RentService(IFor_RentRepository repository)
         {
-            _iFor_RentRepository = iFor_RentRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(For_Rent for_Rent)
         {
-            await _iFor_RentRepository.CreateAsync(for_Rent);
+            await _repository.CreateAsync(for_Rent);
         }
         public async Task<For_Rent> UpdateAsync(For_Rent for_Rent)
         {
-            return await _iFor_RentRepository.UpdateAsync(for_Rent);
+            return await _repository.UpdateAsync(for_Rent);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _iFor_RentRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<For_Rent> GetFor_RentByIdAsync(int id)
         {
-            return await _iFor_RentRepository.GetFor_RentByIdAsync(id);
+            return await _repository.GetFor_RentByIdAsync(id);
         }
 
         public async Task<IEnumerable<For_Rent>> GetAllFor_RentAsync()
         {
-            return await _iFor_RentRepository.GetAllFor_RentAsync();
+            return await _repository.GetAllFor_RentAsync();
         }
 
     }

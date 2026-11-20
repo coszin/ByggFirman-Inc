@@ -9,35 +9,35 @@ namespace Application.Services
 {
     public class ServiceService : IServiceService
     {
-        private readonly IServiceRepository _serviceRepository;
+        private readonly IServiceRepository _repository;
 
-        public ServiceService(IServiceRepository serviceRepository)
+        public ServiceService(IServiceRepository repository)
         {
-            _serviceRepository = serviceRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(Service service)
         {
-            await _serviceRepository.CreateAsync(service);
+            await _repository.CreateAsync(service);
         }
         public async Task<Service> UpdateAsync(Service service)
         {
-            return await _serviceRepository.UpdateAsync(service);
+            return await _repository.UpdateAsync(service);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _serviceRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<Service> GetServiceAsync(int id)
         {
-            return await _serviceRepository.GetServiceAsync(id);
+            return await _repository.GetServiceAsync(id);
         }
 
         public async Task<IEnumerable<Service>> GetAllServicesAsync()
         {
-            return await _serviceRepository.GetAllServicesAsync();
+            return await _repository.GetAllServicesAsync();
         }
 
     }

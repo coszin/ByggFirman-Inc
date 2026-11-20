@@ -9,34 +9,34 @@ namespace Application.Services
 {
     public class ImgService : IImgService
     {
-        private readonly IImgRepository _imgRepository;
-        public ImgService(IImgRepository imgRepository)
+        private readonly IImgRepository _repository;
+        public ImgService(IImgRepository repository)
         {
-            _imgRepository = imgRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(Img img)
         {
-            await _imgRepository.CreateAsync(img);
+            await _repository.CreateAsync(img);
         }
         public async Task<Img> UpdateAsync(Img img)
         {
-            return await _imgRepository.UpdateAsync(img);
+            return await _repository.UpdateAsync(img);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _imgRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<Img> GetImgByIdAsync(int id)
         {
-            return await _imgRepository.GetImgByIdAsync(id);
+            return await _repository.GetImgByIdAsync(id);
         }
 
         public async Task<IEnumerable<Img>> GetAllImgAsync()
         {
-            return await _imgRepository.GetAllImgAsync();
+            return await _repository.GetAllImgAsync();
         }
 
     }

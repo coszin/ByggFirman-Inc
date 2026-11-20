@@ -9,39 +9,39 @@ namespace Application.Services
 {
     public class CompanyService : ICompanyService
     {
-        private readonly ICompanyRepository _companyRepository;
-        public CompanyService(ICompanyRepository companyRepository)
+        private readonly ICompanyRepository _repository;
+        public CompanyService(ICompanyRepository repository)
         {
-            _companyRepository = companyRepository;
+            _repository = repository;
         }
         public async Task CreateAsync(Company company)
         {
-            await _companyRepository.CreateAsync(company);
+            await _repository.CreateAsync(company);
         }
     
        public async Task<Company> GetByIdAsync(int id)
         {
-            return await _companyRepository.GetByIdAsync(id);
+            return await _repository.GetByIdAsync(id);
         }
         public async Task UpdateAsync(Company company)
         {
-            await _companyRepository.UpdateAsync(company);
+            await _repository.UpdateAsync(company);
         }
         public async Task<bool> DeleteAsync(Company company)
         {
             //var company = await _companyRepository.GetByIdAsync(_company.Id);
             if (company != null)
             {
-                await _companyRepository.DeleteAsync(company);
+                await _repository.DeleteAsync(company);
                 return true;
             }
-                return false;
-            }
+            return false;
+        }
         
 
       public async Task<IEnumerable<Company>> GetAllAsync()
         {
-            return await _companyRepository.GetAllAsync();
+            return await _repository.GetAllAsync();
         }
     }
 }

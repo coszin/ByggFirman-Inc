@@ -8,39 +8,39 @@ namespace Application.Services
 {
     public class InfoService : IInfoService
     {
-        private readonly IInfoRepository _InfoRepository;
-        public InfoService(IInfoRepository iInfoRepository)
+        private readonly IInfoRepository _repository;
+        public InfoService(IInfoRepository repository)
         {
-            _InfoRepository = iInfoRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(Info info)
         {
-            await _InfoRepository.CreateAsync(info);
+            await _repository.CreateAsync(info);
         }
         public async Task<Info> UpdateAsync(Info info)
         {
-            return await _InfoRepository.UpdateAsync(info);
+            return await _repository.UpdateAsync(info);
         }
 
         public async Task<bool> DeleteAsync(int id)
         {
-            return await _InfoRepository.DeleteAsync(id);
+            return await _repository.DeleteAsync(id);
         }
 
         public async Task<Info> GetInfoByEmployeeAsync(Employee employee)
         {
-            return await _InfoRepository.GetInfoByEmployeeAsync(employee);
+            return await _repository.GetInfoByEmployeeAsync(employee);
         }
 
         public async Task<IEnumerable<Info>> GetAllInfoAsync()
         {
-            return await _InfoRepository.GetAllInfoAsync();
+            return await _repository.GetAllInfoAsync();
         }
 
         public async Task SaveChangesAsync()
         {
-            await _InfoRepository.SaveChangesAsync();
+            await _repository.SaveChangesAsync();
         }
     }
 }

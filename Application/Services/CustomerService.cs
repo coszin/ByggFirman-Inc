@@ -11,9 +11,9 @@ namespace Application.Services
     {
         private readonly ICustomerRepository _repository;
 
-        public CustomerService(ICustomerRepository customerRepository)
+        public CustomerService(ICustomerRepository repository)
         {
-            _repository = customerRepository;
+            _repository = repository;
         }
 
         public async Task CreateAsync(Customer customer)
