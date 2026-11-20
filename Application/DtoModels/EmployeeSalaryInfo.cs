@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Domain.DtoModels
+namespace Application.DtoModels
 {
     public class EmployeeSalaryInfo
     {

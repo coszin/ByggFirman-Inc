@@ -1,12 +1,12 @@
 ﻿using Domain.Entities;
-using Domain.DtoModels;
-using Domain.IRepository;
 using Infrastructure.Data;
 using Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using Application.DtoModels;
+using Application.IRepository;
 
 namespace Infrastructure.Repositories;
 

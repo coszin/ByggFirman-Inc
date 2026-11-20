@@ -1,6 +1,6 @@
 ﻿using Application.Interfaces;
+using Application.IRepository;
 using Application.Services;
-using Domain.IRepository;
 using Infrastructure.Repositories;
 using Microsoft.Extensions.DependencyInjection;
 

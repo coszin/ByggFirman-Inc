@@ -1,7 +1,7 @@
 ﻿using Domain.Entities;
-using Domain.DtoModels;
+using Application.DtoModels;
 
-namespace Domain.IRepository
+namespace Application.IRepository
 {
     public interface IEmployeeRepository
     {

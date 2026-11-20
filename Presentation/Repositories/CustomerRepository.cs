@@ -1,10 +1,10 @@
 ﻿using Domain.Entities;
-using Domain.IRepository;
 using Infrastructure.Data;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using Microsoft.EntityFrameworkCore;
+using Application.IRepository;
 
 namespace Infrastructure.Repositories;
 

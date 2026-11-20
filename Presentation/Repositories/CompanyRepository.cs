@@ -1,5 +1,5 @@
-﻿using Domain.Entities;
-using Domain.IRepository;
+﻿using Application.IRepository;
+using Domain.Entities;
 using Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design.Internal;
