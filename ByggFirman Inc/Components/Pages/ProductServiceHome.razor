@@ -1,21 +1,60 @@
-﻿@* @page "/productsServicesHome"
+﻿@page "/productsServicesHome"
+@using Domain.Entities
 @inject IFor_RentService RentService
-@inject IServiceService Services
+@inject IServiceService ServiceService
 
 <PageTitle>Products and Services</PageTitle>
 
-<h3>ProductServiceHome</h3>
+<h1>Products and Services</h1>
 
+@if (products is null || services is null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <h2>Products</h2>
+    <div class="row">
+        @foreach (var product in products.Take(8))
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@product.Name</h5>
+                        <p class="card-text">@product.Description</p>
+                        <p class="fw-bold">@product.HourlyRate kr/h</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <a href="/products" class="btn btn-primary mb-5">Show More Products</a>
 
+    <h2>Services</h2>
+    <div class="row">
+        @foreach (var service in services.Take(8))
+        {
+            <div class="col-md-3 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">@service.Name</h5>
+                        <p class="card-text">@service.Description</p>
+                        <p class="fw-bold">@service.HourlyRate kr/h</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <a href="/services" class="btn btn-primary">Show More Services</a>
+}
 
 @code {
-	// private List<Rent_Service?> products;
-	// private List<Service?> services;
+    private IEnumerable<For_Rent>? products;
+    private IEnumerable<Service>? services;
 
-	protected override async Task OnInitializedAsync()
-	{
-		products = await For_RentService.GetAllFor_RentAsync();
-		services = await ServiceService.GetAllServicesAsync();
-	}
+    protected override async Task OnInitializedAsync()
+    {
+        products = await RentService.GetAllFor_RentAsync();
+        services = await ServiceService.GetAllServicesAsync();
+    }
 }
- *@
