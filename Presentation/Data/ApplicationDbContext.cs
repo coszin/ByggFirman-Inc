@@ -33,6 +33,9 @@ namespace Infrastructure.Data
         {
             base.OnModelCreating(modelBuilder);
 
+            ServiceSeed.Seed(modelBuilder);
+            For_RentSeed.Seed(modelBuilder);
+
             modelBuilder.Entity<Employee>()
                 .HasOne<ApplicationUser>()
                 .WithMany()
