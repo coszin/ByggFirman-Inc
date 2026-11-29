@@ -37,6 +37,11 @@ namespace Application.Services
             return await _repository.GetShiftByEmployeeAsync(employee);
         }
 
+        public async Task<IEnumerable<Shift>> GetShiftsByEmployeeIdAsync(int employeeId)
+        {
+            return await _repository.GetShiftsByEmployeeIdAsync(employeeId);
+        }
+
         public async Task<IEnumerable<Shift>> GetAllShiftsAsync()
         {
             return await _repository.GetAllShiftsAsync();

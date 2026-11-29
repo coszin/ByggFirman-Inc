@@ -1,14 +1,15 @@
 using Domain.Entities;
 using Infrastructure.Identity;
 using Infrastructure.Repositories;
+using Infrastructure.Seeders;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Data
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser>(options)
+    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<ApplicationUser, ApplicationRole, string>(options)
     {
-        
+
 
         //Har inte laggt in Img
         public DbSet<Employee> employees { get; set; }
@@ -23,11 +24,10 @@ namespace Infrastructure.Data
         public DbSet<Shift> shifts { get; set; }
         public DbSet<CustomerComplaints> customerComplaints { get; set; }
         public DbSet<CustomerDocuments> customerDocuments { get; set; }
-
-
         public DbSet<Img> imgs { get; set; }
-        
-        
+
+
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -72,7 +72,7 @@ namespace Infrastructure.Data
                 .Property(s => s.HourlyRate)
                 .HasPrecision(8, 2);
 
-
+            SeedDepartment.Seed(modelBuilder);
         }
     }
 }

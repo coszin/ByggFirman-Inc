@@ -1,0 +1,676 @@
+﻿@page "/employee-page"
+@rendermode InteractiveServer
+
+@using Application.Interfaces
+@using Domain.Entities
+@using Infrastructure.Identity
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Identity
+
+@attribute [Authorize]
+
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject UserManager<ApplicationUser> UserManager
+@inject IEmployeeService EmployeeService
+@inject IShiftService ShiftService
+@inject ICustomerService CustomerService
+@inject ICompanyService CompanyService
+@inject IServiceService ServiceService
+@inject IFor_RentService ForRentService
+@inject IDocumentService DocumentService
+@inject ICustomerDocumentsService CustomerDocumentsService
+
+<PageTitle>Employee Schedule</PageTitle>
+
+<h1>Employee Schedule</h1>
+
+@if (currentUser is null)
+{
+    <p>Loading schedule...</p>
+}
+else
+{
+    <p>Welcome, @(!string.IsNullOrWhiteSpace(currentUser.FullName) ? currentUser.FullName : currentUser.UserName)</p>
+
+    @if (employee is not null)
+    {
+        var todaysShift = GetTodaysShift();
+        <div class="d-flex align-items-center gap-2 mb-3">
+            @if (todaysShift is null)
+            {
+                <button class="btn btn-success" @onclick="ClockInAsync">Clock in</button>
+            }
+            else if (HasClockedOut(todaysShift))
+            {
+                <button class="btn btn-secondary" disabled>Clocked out at @todaysShift.ActualEnd.ToString("HH:mm")</button>
+            }
+            else if (HasClockedIn(todaysShift))
+            {
+                <button class="btn btn-danger" @onclick="ClockOutAsync">Clock out</button>
+            }
+            else
+            {
+                <button class="btn btn-success" @onclick="ClockInAsync">Clock in</button>
+            }
+        </div>
+    }
+
+    <div class="d-flex gap-2 mb-3">
+        <button class="btn btn-outline-primary" @onclick="ToggleSchedule">
+            @(isScheduleVisible ? "Close schedule" : "Show schedule")
+        </button>
+        <button class="btn btn-outline-primary" @onclick="ToggleCustomers">
+            @(isCustomerListVisible ? "Close customers" : "Show customers")
+        </button>
+        <button class="btn btn-outline-primary" @onclick="ToggleOfferForm">
+            @(isOfferFormVisible ? "Close offer form" : "Create offer")
+        </button>
+    </div>
+
+    @if (isOfferFormVisible)
+    {
+        <div class="card mb-4">
+            <div class="card-header"><strong>Create an offer</strong></div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label" for="offer-type">Type</label>
+                        <select id="offer-type" class="form-select" value="@selectedOfferType" @onchange="OnOfferTypeChanged">
+                            <option value="Service">Service</option>
+                            <option value="Product">Product</option>
+                        </select>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(selectedOfferType))
+                    {
+                        <div class="col-md-8">
+                            <label class="form-label" for="offer-item">@(selectedOfferType == "Service" ? "Service" : "Product")</label>
+                            <select id="offer-item" class="form-select" @bind="selectedOfferItemId">
+                                <option value="0">Select @(selectedOfferType == "Service" ? "service" : "product")</option>
+                                @if (selectedOfferType == "Service")
+                                {
+                                    @foreach (var service in availableServices)
+                                    {
+                                        <option value="@service.Id">@service.Name</option>
+                                    }
+                                }
+                                else
+                                {
+                                    @foreach (var product in availableProducts)
+                                    {
+                                        <option value="@product.Id">@product.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                    }
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="offer-customer">Customer</label>
+                        <select id="offer-customer" class="form-select" @bind="selectedOfferCustomerId">
+                            <option value="0">Select customer</option>
+                            @foreach (var customer in customerRows)
+                            {
+                                <option value="@customer.Id">@customer.Name (@customer.CompanyName)</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="offer-start-date">Start date</label>
+                        <InputDate id="offer-start-date" class="form-control" @bind-Value="offerStartDate" />
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" for="offer-end-date">End date</label>
+                        <InputDate id="offer-end-date" class="form-control" @bind-Value="offerEndDate" />
+                    </div>
+                </div>
+
+                @if (selectedOfferType == "Service" && availableServices.FirstOrDefault(item => item.Id == selectedOfferItemId) is { } selectedService)
+                {
+                    <div class="alert alert-light mt-3">
+                        <strong>@selectedService.Name</strong><br />
+                        @selectedService.Description<br />
+                        <span>@selectedService.HourlyRate.ToString("C") / hour</span>
+                    </div>
+                }
+                else if (selectedOfferType == "Product" && availableProducts.FirstOrDefault(item => item.Id == selectedOfferItemId) is { } selectedProduct)
+                {
+                    <div class="alert alert-light mt-3">
+                        <strong>@selectedProduct.Name</strong><br />
+                        @selectedProduct.Description<br />
+                        <span>@selectedProduct.HourlyRate.ToString("C") / hour — @selectedProduct.Amount available</span>
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(offerFormMessage))
+                {
+                    <div class="alert @(offerSubmitSucceeded ? "alert-success" : "alert-danger") mt-3 mb-0">
+                        @offerFormMessage
+                    </div>
+                }
+
+                <button class="btn btn-primary mt-3" type="button" @onclick="SubmitOfferAsync">Submit offer</button>
+            </div>
+        </div>
+    }
+
+    @if (isCustomerListVisible)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Customers</strong>
+            </div>
+            <div class="card-body">
+                @if (customerRows.Count == 0)
+                {
+                    <p class="text-muted mb-0">No customers found.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-3">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var customer in GetCurrentCustomerPage())
+                                {
+                                    <tr>
+                                        <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
+                                        <td>@customer.CompanyName</td>
+                                        <td>@customer.Email</td>
+                                        <td>@customer.Address</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (CustomerPageCount > 1)
+                    {
+                        <nav aria-label="Customer pages">
+                            <ul class="pagination mb-0">
+                                <li class="page-item @(customerCurrentPage == 1 ? "disabled" : "")">
+                                    <button class="page-link" @onclick="PreviousCustomerPage" disabled="@(customerCurrentPage == 1)">Previous</button>
+                                </li>
+                                @for (var pageNumber = 1; pageNumber <= CustomerPageCount; pageNumber++)
+                                {
+                                    var number = pageNumber;
+                                    <li class="page-item @(customerCurrentPage == number ? "active" : "")">
+                                        <button class="page-link" @onclick="() => GoToCustomerPage(number)">@number</button>
+                                    </li>
+                                }
+                                <li class="page-item @(customerCurrentPage == CustomerPageCount ? "disabled" : "")">
+                                    <button class="page-link" @onclick="NextCustomerPage" disabled="@(customerCurrentPage == CustomerPageCount)">Next</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                }
+            </div>
+        </div>
+    }
+
+    @if (isScheduleVisible)
+    {
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <button class="btn btn-outline-secondary" @onclick="PreviousMonth">&lt;</button>
+            <h2 class="h4 mb-0">@currentMonth.ToString("MMMM yyyy")</h2>
+            <button class="btn btn-outline-secondary" @onclick="NextMonth">&gt;</button>
+            <button class="btn btn-outline-primary ms-2" @onclick="GoToToday">Today</button>
+        </div>
+
+    @if (GetWorkingDaysInMonth().Any())
+    {
+        <p class="working-days-summary">
+            <strong>Working days:</strong>
+            @string.Join(", ", GetWorkingDaysInMonth().Select(day => day.ToString("ddd d MMM")))
+        </p>
+    }
+    else
+    {
+        <p class="text-muted">No scheduled shifts in this month.</p>
+    }
+
+    <div class="calendar-grid">
+        @foreach (var dayName in dayNames)
+        {
+            <div class="calendar-header">@dayName</div>
+        }
+
+        @foreach (var day in GetCalendarDays())
+        {
+            var dayShifts = GetShiftsForDay(day).ToArray();
+            var isWorkingDay = dayShifts.Length > 0;
+            <div class="calendar-day @(day.Month == currentMonth.Month ? "" : "calendar-outside-month") @(isWorkingDay ? "working-day" : "")">
+                <strong>@day.Day</strong>
+
+                @if (isWorkingDay)
+                {
+                    <span class="working-label">Work</span>
+                }
+
+                @foreach (var shift in dayShifts)
+                {
+                    <div class="calendar-shift">
+                        @shift.PlannedStart.ToString("HH:mm") - @shift.PlannedEnd.ToString("HH:mm")
+                    </div>
+                }
+            </div>
+        }
+            </div>
+        }
+    }
+
+    <style>
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(100px, 1fr));
+        overflow-x: auto;
+        border-top: 1px solid #dee2e6;
+        border-left: 1px solid #dee2e6;
+    }
+
+    .calendar-day,
+    .calendar-header {
+        min-height: 110px;
+        border-right: 1px solid #dee2e6;
+        border-bottom: 1px solid #dee2e6;
+        padding: 0.5rem;
+    }
+
+    .calendar-header {
+        min-height: auto;
+        text-align: center;
+        font-weight: bold;
+        background: #f8f9fa;
+    }
+
+    .calendar-outside-month {
+        color: #adb5bd;
+        background: #fafafa;
+    }
+
+    .calendar-day.working-day {
+        background: #eef7ee;
+        border-top: 3px solid #198754;
+    }
+
+    .working-label {
+        display: inline-block;
+        margin-left: 0.35rem;
+        padding: 0.05rem 0.35rem;
+        border-radius: 1rem;
+        background: #198754;
+        color: white;
+        font-size: 0.65rem;
+        font-weight: bold;
+        vertical-align: middle;
+    }
+
+    .working-days-summary {
+        padding: 0.65rem;
+        border-left: 4px solid #198754;
+        background: #f3f7f3;
+    }
+
+    .calendar-shift {
+        margin-top: 0.35rem;
+        padding: 0.25rem;
+        border-radius: 0.25rem;
+        background: #cfe2ff;
+        font-size: 0.75rem;
+    }
+</style>
+
+@code {
+    private ApplicationUser? currentUser;
+    private Employee? employee;
+    private readonly List<Shift> shifts = [];
+    private readonly List<CustomerRow> customerRows = [];
+    private readonly List<Service> availableServices = [];
+    private readonly List<For_Rent> availableProducts = [];
+    private bool isScheduleVisible = false;
+    private bool isOfferFormVisible = false;
+    private string selectedOfferType = "Service";
+    private int selectedOfferItemId;
+    private int selectedOfferCustomerId;
+    private DateTime offerStartDate = DateTime.Today;
+    private DateTime offerEndDate = DateTime.Today;
+    private string offerFormMessage = string.Empty;
+    private bool offerSubmitSucceeded;
+    private bool isCustomerListVisible = false;
+    private const int CustomerPageSize = 5;
+    private int customerCurrentPage = 1;
+    private DateTime currentMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
+    private int CustomerPageCount => Math.Max(1, (int)Math.Ceiling(customerRows.Count / (double)CustomerPageSize));
+
+    private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
+    private readonly string[] dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var principal = authenticationState.User;
+
+        if (principal.Identity?.IsAuthenticated == true)
+        {
+            currentUser = await UserManager.GetUserAsync(principal);
+
+            if (currentUser is not null)
+            {
+                employee = await EmployeeService.GetEmployeeByAspNetUserIdAsync(currentUser.Id);
+
+                if (employee is not null)
+                {
+                    var employeeShifts = await ShiftService.GetShiftsByEmployeeIdAsync(employee.Id);
+                    shifts.Clear();
+                    shifts.AddRange(employeeShifts);
+                }
+
+                var customers = await CustomerService.GetAllAsync();
+                var companies = await CompanyService.GetAllAsync();
+                var companyNames = companies.ToDictionary(company => company.Id, company => company.Name);
+
+                customerRows.Clear();
+                foreach (var customer in customers)
+                {
+                    var customerUser = await UserManager.FindByIdAsync(customer.AspNetUser_Id);
+                    companyNames.TryGetValue(customer.CompanyID, out var companyName);
+                    customerRows.Add(new CustomerRow(
+                        customer.Id,
+                        customerUser?.FullName ?? string.Empty,
+                        customerUser?.UserName ?? customer.AspNetUser_Id,
+                        customerUser?.Email ?? string.Empty,
+                        companyName ?? string.Empty,
+                        customer.Adress));
+                }
+
+                customerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+
+                availableServices.Clear();
+                availableServices.AddRange(await ServiceService.GetAllServicesAsync());
+
+                availableProducts.Clear();
+                availableProducts.AddRange(await ForRentService.GetAllFor_RentAsync());
+            }
+        }
+    }
+
+    private IEnumerable<DateTime> GetCalendarDays()
+    {
+        var firstDay = currentMonth;
+        var mondayOffset = ((int)firstDay.DayOfWeek + 6) % 7;
+        var gridStart = firstDay.AddDays(-mondayOffset);
+
+        for (var i = 0; i < 42; i++)
+        {
+            yield return gridStart.AddDays(i);
+        }
+    }
+
+    private IEnumerable<Shift> GetShiftsForDay(DateTime day)
+    {
+        return shifts.Where(shift =>
+            shift.PlannedStart.Date == day.Date);
+    }
+
+    private Shift? GetTodaysShift()
+    {
+        return shifts.FirstOrDefault(shift =>
+            shift.PlannedStart.Date == DateTime.Today);
+    }
+
+    private static bool HasClockedIn(Shift shift)
+    {
+        return shift.ActualStart != default;
+    }
+
+    private static bool HasClockedOut(Shift shift)
+    {
+        return shift.ActualEnd != default;
+    }
+
+    private async Task ClockInAsync()
+    {
+        if (employee is null)
+        {
+            return;
+        }
+
+        var todaysShift = GetTodaysShift();
+        if (todaysShift is null)
+        {
+            var now = DateTime.Now;
+            todaysShift = new Shift
+            {
+                EmployeeId = employee.Id,
+                PlannedStart = now,
+                PlannedEnd = now,
+                ActualStart = now
+            };
+
+            await ShiftService.CreateAsync(todaysShift);
+            shifts.Add(todaysShift);
+        }
+        else if (!HasClockedIn(todaysShift))
+        {
+            todaysShift.ActualStart = DateTime.Now;
+            await ShiftService.UpdateAsync(todaysShift);
+        }
+    }
+
+    private async Task ClockOutAsync()
+    {
+        var todaysShift = GetTodaysShift();
+        if (todaysShift is null || !HasClockedIn(todaysShift) || HasClockedOut(todaysShift))
+        {
+            return;
+        }
+
+        todaysShift.ActualEnd = DateTime.Now;
+        await ShiftService.UpdateAsync(todaysShift);
+    }
+
+    private IEnumerable<DateTime> GetWorkingDaysInMonth()
+    {
+        return shifts
+            .Where(shift => shift.PlannedStart.Year == currentMonth.Year &&
+                            shift.PlannedStart.Month == currentMonth.Month)
+            .Select(shift => shift.PlannedStart.Date)
+            .Distinct()
+            .OrderBy(date => date);
+    }
+
+    private void PreviousMonth()
+    {
+        currentMonth = currentMonth.AddMonths(-1);
+    }
+
+    private void NextMonth()
+    {
+        currentMonth = currentMonth.AddMonths(1);
+    }
+
+    private void GoToToday()
+    {
+        currentMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
+    }
+
+    private void ToggleSchedule()
+    {
+        isScheduleVisible = !isScheduleVisible;
+    }
+
+    private void ToggleCustomers()
+    {
+        isCustomerListVisible = !isCustomerListVisible;
+        customerCurrentPage = 1;
+    }
+
+    private void ToggleOfferForm()
+    {
+        isOfferFormVisible = !isOfferFormVisible;
+        if (!isOfferFormVisible)
+        {
+            selectedOfferType = "Service";
+            selectedOfferItemId = 0;
+            selectedOfferCustomerId = 0;
+            offerStartDate = DateTime.Today;
+            offerEndDate = DateTime.Today;
+            offerFormMessage = string.Empty;
+            offerSubmitSucceeded = false;
+        }
+    }
+
+    private void OnOfferTypeChanged(ChangeEventArgs args)
+    {
+        selectedOfferType = args.Value?.ToString() ?? "Service";
+        selectedOfferItemId = 0;
+        offerFormMessage = string.Empty;
+    }
+
+    private async Task SubmitOfferAsync()
+    {
+        offerSubmitSucceeded = false;
+
+        if (employee is null)
+        {
+            offerFormMessage = "An employee is required to submit an offer.";
+            return;
+        }
+
+        if (selectedOfferCustomerId <= 0)
+        {
+            offerFormMessage = "Select a customer.";
+            return;
+        }
+
+        if (selectedOfferItemId <= 0)
+        {
+            offerFormMessage = selectedOfferType == "Service"
+                ? "Select a service."
+                : "Select a product.";
+            return;
+        }
+
+        if (offerStartDate == default)
+        {
+            offerFormMessage = "Select a start date.";
+            return;
+        }
+
+        if (offerEndDate == default)
+        {
+            offerFormMessage = "Select an end date.";
+            return;
+        }
+
+        if (offerEndDate < offerStartDate)
+        {
+            offerFormMessage = "End date cannot be before start date.";
+            return;
+        }
+
+        decimal hourlyRate;
+        var serviceId = 0;
+        var productId = 0;
+
+        if (selectedOfferType == "Service")
+        {
+            var selectedService = availableServices.FirstOrDefault(item => item.Id == selectedOfferItemId);
+            if (selectedService is null)
+            {
+                offerFormMessage = "The selected service is invalid.";
+                return;
+            }
+
+            serviceId = selectedService.Id;
+            hourlyRate = selectedService.HourlyRate;
+        }
+        else
+        {
+            var selectedProduct = availableProducts.FirstOrDefault(item => item.Id == selectedOfferItemId);
+            if (selectedProduct is null)
+            {
+                offerFormMessage = "The selected product is invalid.";
+                return;
+            }
+
+            productId = selectedProduct.Id;
+            hourlyRate = selectedProduct.HourlyRate;
+        }
+
+        var duration = offerEndDate.AddDays(1).Date - offerStartDate.Date;
+        var hours = (decimal)(duration.TotalHours > 0 ? duration.TotalHours : 24);
+
+        var document = new Document
+        {
+            DOCUMENT_TYPE = DOCUMENT_TYPE.Offer,
+            Date = DateTime.Now,
+            ServiceId = serviceId,
+            For_RentId = productId,
+            EmployeeId = employee.Id,
+            Hours = hours,
+            HourlyRate = hourlyRate,
+            StartDate = offerStartDate,
+            EndDate = offerEndDate
+        };
+
+        await DocumentService.CreateAsync(document);
+
+        var savedDocument = (await DocumentService.GetAllAsync())
+            .Where(item => item.EmployeeId == employee.Id &&
+                           item.StartDate == offerStartDate &&
+                           item.EndDate == offerEndDate &&
+                           item.DOCUMENT_TYPE == DOCUMENT_TYPE.Offer)
+            .OrderByDescending(item => item.Id)
+            .FirstOrDefault();
+
+        if (savedDocument is not null)
+        {
+            await CustomerDocumentsService.CreateAsync(new CustomerDocuments
+            {
+                CustomerId = selectedOfferCustomerId,
+                DocumentId = savedDocument.Id
+            });
+        }
+
+        offerSubmitSucceeded = true;
+        offerFormMessage = "Offer submitted and saved successfully.";
+    }
+
+    private IEnumerable<CustomerRow> GetCurrentCustomerPage()
+    {
+        return customerRows
+            .Skip((customerCurrentPage - 1) * CustomerPageSize)
+            .Take(CustomerPageSize);
+    }
+
+    private void PreviousCustomerPage()
+    {
+        if (customerCurrentPage > 1)
+        {
+            customerCurrentPage--;
+        }
+    }
+
+    private void NextCustomerPage()
+    {
+        if (customerCurrentPage < CustomerPageCount)
+        {
+            customerCurrentPage++;
+        }
+    }
+
+    private void GoToCustomerPage(int pageNumber)
+    {
+        customerCurrentPage = Math.Clamp(pageNumber, 1, CustomerPageCount);
+    }
+}
