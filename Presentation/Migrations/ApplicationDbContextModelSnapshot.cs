@@ -178,7 +178,7 @@ namespace Infrastructure.Migrations
                     b.Property<DateTime>("EndDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("For_RentId")
+                    b.Property<int?>("For_RentId")
                         .HasColumnType("int");
 
                     b.Property<decimal>("HourlyRate")
@@ -189,7 +189,7 @@ namespace Infrastructure.Migrations
                         .HasPrecision(5, 2)
                         .HasColumnType("decimal(5,2)");
 
-                    b.Property<int>("ServiceId")
+                    b.Property<int?>("ServiceId")
                         .HasColumnType("int");
 
                     b.Property<DateTime>("StartDate")
@@ -687,15 +687,11 @@ namespace Infrastructure.Migrations
 
                     b.HasOne("Domain.Entities.For_Rent", "for_Rent")
                         .WithMany()
-                        .HasForeignKey("For_RentId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("For_RentId");
 
                     b.HasOne("Domain.Entities.Service", "service")
                         .WithMany()
-                        .HasForeignKey("ServiceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("ServiceId");
 
                     b.Navigation("employee");
 

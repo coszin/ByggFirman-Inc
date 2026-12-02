@@ -118,6 +118,9 @@ namespace ByggFirman_Inc.Components.Pages
             return shift.ActualEnd != default;
         }
 
+
+        //CHEKING IF SUER IS CLOCKED IN OR OUT AND SAVECHANGES
+
         private async Task ClockInAsync()
         {
             if (employee is null)
@@ -159,6 +162,9 @@ namespace ByggFirman_Inc.Components.Pages
             await ShiftService.UpdateAsync(todaysShift);
         }
 
+
+        //MOVING ABOUT INSIDE THE CALENDER  
+
         private IEnumerable<DateTime> GetWorkingDaysInMonth()
         {
             return shifts
@@ -184,6 +190,9 @@ namespace ByggFirman_Inc.Components.Pages
             currentMonth = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
         }
 
+
+        //TOGGLE THE VIEWS
+
         private void ToggleSchedule()
         {
             isScheduleVisible = !isScheduleVisible;
@@ -198,24 +207,21 @@ namespace ByggFirman_Inc.Components.Pages
         private void ToggleOfferForm()
         {
             isOfferFormVisible = !isOfferFormVisible;
+
             if (!isOfferFormVisible)
             {
-                selectedOfferType = "Service";
-                selectedOfferItemId = 0;
-                selectedOfferCustomerId = 0;
-                offerStartDate = DateTime.Today;
-                offerEndDate = DateTime.Today;
+                ResetOfferForm();
                 offerFormMessage = string.Empty;
                 offerSubmitSucceeded = false;
             }
         }
 
-        private void OnOfferTypeChanged(ChangeEventArgs args)
-        {
-            selectedOfferType = args.Value?.ToString() ?? "Service";
-            selectedOfferItemId = 0;
-            offerFormMessage = string.Empty;
-        }
+        //private void OnOfferTypeChanged(ChangeEventArgs args)
+        //{
+        //    selectedOfferType = args.Value?.ToString() ?? "Service";
+        //    selectedOfferItemId = 0;
+        //    offerFormMessage = string.Empty;
+        //}
 
         private sealed class OfferInputModel
         {
@@ -236,6 +242,9 @@ namespace ByggFirman_Inc.Components.Pages
         }
 
         private OfferInputModel Input { get; } = new();
+
+
+        //FORMS VALIDATION
 
         private async Task SubmitOfferAsync()
         {
@@ -296,21 +305,36 @@ namespace ByggFirman_Inc.Components.Pages
             var hours = (decimal)(duration.TotalHours > 0
                 ? duration.TotalHours
                 : 24);
-
-            var document = new Document
+            if (serviceId == 0) 
             {
-                DOCUMENT_TYPE = DOCUMENT_TYPE.Offer,
-                Date = DateTime.Now,
-                ServiceId = serviceId,
-                For_RentId = productId,
-                EmployeeId = employee.Id,
-                Hours = hours,
-                HourlyRate = hourlyRate,
-                StartDate = startDate,
-                EndDate = endDate
-            };
+                var document = new Document
+                {
+                    DOCUMENT_TYPE = DOCUMENT_TYPE.Offer,
+                    Date = DateTime.Now,
+                    For_RentId = productId,
+                    EmployeeId = employee.Id,
+                    Hours = hours,
+                    HourlyRate = hourlyRate,
+                    StartDate = startDate,
+                    EndDate = endDate
+                };
+                await DocumentService.CreateAsync(document);
+            }
+            else{
+                var document = new Document
+                {
+                    DOCUMENT_TYPE = DOCUMENT_TYPE.Offer,
+                    Date = DateTime.Now,
+                    ServiceId = serviceId,
+                    EmployeeId = employee.Id,
+                    Hours = hours,
+                    HourlyRate = hourlyRate,
+                    StartDate = startDate,
+                    EndDate = endDate
+                };
+                await DocumentService.CreateAsync(document);
+            }
 
-            await DocumentService.CreateAsync(document);
 
             var savedDocument = (await DocumentService.GetAllAsync())
                 .Where(item => item.EmployeeId == employee.Id &&
@@ -331,7 +355,22 @@ namespace ByggFirman_Inc.Components.Pages
 
             offerSubmitSucceeded = true;
             offerFormMessage = "Offer submitted and saved successfully.";
+
+            ResetOfferForm();
+            isOfferFormVisible = false;
         }
+
+        private void ResetOfferForm()
+        {
+            Input.CustomerId = 0;
+            Input.ItemId = 0;
+            Input.OfferType = "Service";
+            Input.StartDate = DateTime.Today;
+            Input.EndDate = DateTime.Today;
+        }
+
+
+        //PAGINATION
 
         private IEnumerable<CustomerRow> GetCurrentCustomerPage()
         {

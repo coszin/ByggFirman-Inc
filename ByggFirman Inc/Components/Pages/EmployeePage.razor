@@ -128,6 +128,13 @@ else
             </EditForm>
         </div>
     }
+    @if (!string.IsNullOrWhiteSpace(offerFormMessage))
+    {
+        <div class="alert @(offerSubmitSucceeded ? "alert-success" : "alert-danger") mb-3"
+             role="alert">
+            @offerFormMessage
+        </div>
+    }
 
     @if (isCustomerListVisible)
     {
