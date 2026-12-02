@@ -1,0 +1,59 @@
+/* CSS for EmployeePage component */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(100px, 1fr));
+    overflow-x: auto;
+    border-top: 1px solid #dee2e6;
+    border-left: 1px solid #dee2e6;
+}
+
+.calendar-day,
+.calendar-header {
+    min-height: 110px;
+    border-right: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem;
+}
+
+.calendar-header {
+    min-height: auto;
+    text-align: center;
+    font-weight: bold;
+    background: #f8f9fa;
+}
+
+.calendar-outside-month {
+    color: #adb5bd;
+    background: #fafafa;
+}
+
+.calendar-day.working-day {
+    background: #eef7ee;
+    border-top: 3px solid #198754;
+}
+
+.working-label {
+    display: inline-block;
+    margin-left: 0.35rem;
+    padding: 0.05rem 0.35rem;
+    border-radius: 1rem;
+    background: #198754;
+    color: white;
+    font-size: 0.65rem;
+    font-weight: bold;
+    vertical-align: middle;
+}
+
+.working-days-summary {
+    padding: 0.65rem;
+    border-left: 4px solid #198754;
+    background: #f3f7f3;
+}
+
+.calendar-shift {
+    margin-top: 0.35rem;
+    padding: 0.25rem;
+    border-radius: 0.25rem;
+    background: #cfe2ff;
+    font-size: 0.75rem;
+}
