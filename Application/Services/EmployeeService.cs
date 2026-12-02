@@ -35,7 +35,12 @@ namespace Application.Services
             return await _repository.GetEmployeeByIdAsync(id);
         }
 
-        public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
+        public async Task<Employee?> GetEmployeeByAspNetUserIdAsync(string aspNetUserId)
+        {
+            return await _repository.GetEmployeeByAspNetUserIdAsync(aspNetUserId);
+        }
+
+        public async Task<IEnumerable<Employee>> GetAllEmployeesAsync() 
         {
             return await _repository.GetAllEmployeesAsync();
         }
