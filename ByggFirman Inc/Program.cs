@@ -2,7 +2,7 @@ using Application.Interfaces;
 using Application.Services;
 using ByggFirman_Inc.Components;
 using ByggFirman_Inc.Components.Account;
-using Domain.IRepository;
+//using Domain.IRepository;
 using Infrastructure.Data;
 using Infrastructure.Identity;
 using Infrastructure.Repositories;

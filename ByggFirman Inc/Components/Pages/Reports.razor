@@ -1,0 +1,76 @@
+﻿@page "/Reports"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Domain.Entities
+@using Application.Interfaces
+
+@attribute [Authorize(Roles = "HR, Admin, Boss")]
+@inject ICustomerComplaintsService _complaintsService
+
+<PageTitle>Customer Reports</PageTitle>
+
+<h1>Customer Reports</h1>
+
+@if (complaints == null)
+{
+    <p>Loading reports...</p>
+}
+else if (complaints.Count == 0)
+{
+    <p>No reports found.</p>
+}
+else
+{
+    <table class="table table-striped mt-4">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Date</th>
+                <th>Customer ID</th>
+                <th>Description</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in complaints)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.CreatedAt.ToShortDateString()</td>
+                    <td>@item.CustomerId</td>
+                    <td>@item.Description</td>
+                    <td>@(item.IsReviewed ? "Resolved" : "Open")</td>
+                    <td>
+                        <a href="/report-detail/@item.Id" class="btn btn-primary btn-sm me-2">Detail</a>
+
+                        @if (!item.IsReviewed)
+                        {
+                            <button type="button" class="btn btn-success btn-sm" @onclick="() => MarkAsResolved(item)">
+                                Resolved
+                            </button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<CustomerComplaints>? complaints;
+
+    protected override async Task OnInitializedAsync()
+    {
+        complaints = await _complaintsService.GetAllAsync();
+    }
+
+    private async Task MarkAsResolved(CustomerComplaints complaint)
+    {
+        complaint.IsReviewed = true;
+        complaint.Resolved = DateTime.Now;
+
+        await _complaintsService.UpdateAsync(complaint);
+        await _complaintsService.SaveChangesAsync();
+    }
+}

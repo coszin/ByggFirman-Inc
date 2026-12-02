@@ -1,0 +1,70 @@
+﻿@page "/report-detail/{Id:int}"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@using Domain.Entities
+@using Application.Interfaces
+
+@attribute [Authorize(Roles = "HR, Admin, Boss")]
+@inject ICustomerComplaintsService _complaintsService
+
+<PageTitle>Report Details</PageTitle>
+
+<h1>Report Details</h1>
+
+@if (complaint == null)
+{
+    <p>Loading report...</p>
+}
+else
+{
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">Report #@complaint.Id</h5>
+            <p class="mb-2"><strong>Customer ID:</strong> @complaint.CustomerId</p>
+            <p class="mb-2"><strong>Created:</strong> @complaint.CreatedAt</p>
+            <p class="mb-2"><strong>Status:</strong> @(complaint.IsReviewed ? "Resolved" : "Open")</p>
+
+            @if (complaint.IsReviewed)
+            {
+                <p class="mb-2"><strong>Resolved Date:</strong> @complaint.Resolved</p>
+            }
+
+            <hr />
+            <p><strong>Description:</strong></p>
+            <p>@complaint.Description</p>
+
+            <div class="mt-4">
+                @if (!complaint.IsReviewed)
+                {
+                    <button type="button" class="btn btn-success me-2" @onclick="MarkAsResolved">
+                        Mark as Resolved
+                    </button>
+                }
+                <a href="/Reports" class="btn btn-secondary">Back to Reports</a>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+
+    private CustomerComplaints? complaint;
+
+    protected override async Task OnInitializedAsync()
+    {
+        complaint = await _complaintsService.GetByIdAsync(Id);
+    }
+
+    private async Task MarkAsResolved()
+    {
+        if (complaint == null) return;
+
+        complaint.IsReviewed = true;
+        complaint.Resolved = DateTime.Now;
+
+        await _complaintsService.UpdateAsync(complaint);
+        await _complaintsService.SaveChangesAsync();
+    }
+}
