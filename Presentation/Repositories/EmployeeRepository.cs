@@ -61,6 +61,12 @@ public class EmployeeRepository : IEmployeeRepository
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 
+    public async Task<Employee?> GetEmployeeByAspNetUserIdAsync(string aspNetUserId)
+    {
+        return await _db.employees
+            .FirstOrDefaultAsync(employee => employee.AspNetUser_Id == aspNetUserId);
+    }
+
     public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
     {
         return await _db.employees.ToListAsync();

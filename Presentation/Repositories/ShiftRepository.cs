@@ -62,8 +62,15 @@ public class ShiftRepository : IShiftRepository
             .FirstOrDefaultAsync(s => s.EmployeeId == employee.Id);
     }
 
+    public async Task<IEnumerable<Shift>> GetShiftsByEmployeeIdAsync(int employeeId)
+    {
+        return await _db.shifts
+            .Where(shift => shift.EmployeeId == employeeId)
+            .ToListAsync();
+    }
+
     public async Task<IEnumerable<Shift>> GetAllShiftsAsync()
     {
-        return await _db.shifts .ToListAsync();
+        return await _db.shifts.ToListAsync();
     }
 }
