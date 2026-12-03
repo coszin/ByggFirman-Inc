@@ -12,20 +12,22 @@ namespace Infrastructure.Repositories;
 
 public class EmployeeRepository : IEmployeeRepository
 {
-    private readonly ApplicationDbContext _db;
-    public EmployeeRepository(ApplicationDbContext db)
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+    public EmployeeRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _db = db;
-
+        _dbFactory = dbFactory;
     }
     public async Task CreateAsync(Employee employee)
     {
-        _db.employees.Add(employee);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.employees.Add(employee);
+        await db.SaveChangesAsync();
     }
 
     public async Task<Employee> UpdateAsync(Employee employee)
     {
-        var ExistingEmployee = await _db.employees
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var ExistingEmployee = await db.employees
             .FirstOrDefaultAsync(i => i.Id == employee.Id);
 
         if (ExistingEmployee is null)
@@ -39,49 +41,56 @@ public class EmployeeRepository : IEmployeeRepository
         ExistingEmployee.RecrutmentDay = employee.RecrutmentDay;
         ExistingEmployee.HourlyWage = employee.HourlyWage;
 
-        await _db.SaveChangesAsync();
+        await db.SaveChangesAsync();
         return ExistingEmployee;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var employee = await _db.employees.FirstOrDefaultAsync(s => s.Id == id);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var employee = await db.employees.FirstOrDefaultAsync(s => s.Id == id);
         if (employee is null)
         {
             return false;
         }
 
-        _db.employees.Remove(employee);
+        db.employees.Remove(employee);
+        await db.SaveChangesAsync();
         return true;
     }
 
     public async Task<Employee> GetEmployeeByIdAsync(int id)
     {
-        return await _db.employees
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.employees
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 
     public async Task<Employee?> GetEmployeeByAspNetUserIdAsync(string aspNetUserId)
     {
-        return await _db.employees
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.employees
             .FirstOrDefaultAsync(employee => employee.AspNetUser_Id == aspNetUserId);
     }
 
     public async Task<IEnumerable<Employee>> GetAllEmployeesAsync()
     {
-        return await _db.employees.ToListAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.employees.ToListAsync();
     }
 
     public async Task SaveChangesAsync()
     {
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        await db.SaveChangesAsync();
     }
 
     public async Task<List<EmployeeUserDto>> GetUsersByDepartment(int departmentId)
     {
-        return await _db.employees
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.employees
             .Where(e => e.DepartmentId == departmentId)
-            .Join(_db.Users,
+            .Join(db.Users,
                   e => e.AspNetUser_Id,
                   u => u.Id,
                   (e, u) => new EmployeeUserDto
@@ -95,9 +104,10 @@ public class EmployeeRepository : IEmployeeRepository
 
     public async Task<IEnumerable<EmployeeSalaryInfo>> GetTaxbracketsAndSalary(Employee employee)
     {
-        return await _db.employees
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.employees
             .Where(e => e.Id == employee.Id)
-            .Join(_db.infos,
+            .Join(db.infos,
                 e => e.info.Id,
                 i => i.Id,
                 (e, i) => new EmployeeSalaryInfo
