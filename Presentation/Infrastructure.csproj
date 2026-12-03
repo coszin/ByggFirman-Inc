@@ -10,6 +10,9 @@
     <Compile Remove="Repositories\Shifts\**" />
     <EmbeddedResource Remove="Repositories\Shifts\**" />
     <None Remove="Repositories\Shifts\**" />
+    <Compile Remove="Migrations\**" />
+    <EmbeddedResource Remove="Migrations\**" />
+    <None Remove="Migrations\**" />
   </ItemGroup>
 
   <ItemGroup>

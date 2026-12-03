@@ -37,6 +37,9 @@ namespace ByggFirman_Inc
             //var connectionString = builder.Configuration.GetConnectionString("AzureConnection") ?? throw new InvalidOperationException("Connection string 'AzureConnection' not found.");
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
+            builder.Services.AddDbContextFactory<ApplicationDbContext>(options =>
+                options.UseSqlServer(connectionString),
+                ServiceLifetime.Scoped);
 
             builder.Services.AddInfrastructure();
 
