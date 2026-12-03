@@ -1,5 +1,32 @@
-﻿<h3>DashBoard</h3>
+﻿@page "/DashBoard"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@attribute [Authorize(Roles = "Admin,HR")]
+
+@using Infrastructure.Identity
+@using Domain.Entities
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+
+@inject UserManager<ApplicationUser> userManager
+@inject IDocumentService _documentService
+@inject IEmployeeService _employeeService
+@inject ICustomerService _customerService
+
+
+<h3>DashBoard</h3>
+
+<button class="btn btn-outline-primary">Show Documents</button>
+<button class="btn btn-outline-primary">Show Employees</button>
+<button class="btn btn-outline-primary">Show Customers</button>
+
+
+
 
 @code {
-
+    protected override async Task OnInitializedAsync()
+    {
+        // new List<Document> = await _documentService.GetAllAsync();
+        // new List<Employee> = await _employeeService.GetAllEmployeesAsync();
+        // new List<Customer> = await _customerService.GetAllAsync();
+    }
 }

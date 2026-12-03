@@ -33,7 +33,13 @@ namespace ByggFirman_Inc
                 })
                 .AddIdentityCookies();
 
-            var connectionString = builder.Configuration.GetConnectionString("AzureConnection") ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+            var connectionStringName = builder.Environment.IsDevelopment()
+                ? "DefaultConnection"
+                : "AzureConnection";
+
+            var connectionString = builder.Configuration.GetConnectionString(connectionStringName)
+                ?? throw new InvalidOperationException($"Connection string '{connectionStringName}' not found.");
+
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(connectionString));
 
