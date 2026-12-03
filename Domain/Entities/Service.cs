@@ -10,4 +10,5 @@ public class Service
     public required string Name { get; set; }
     public decimal HourlyRate { get; set; }
     public string Description { get; set; } = string.Empty;
+    public string DetailedDescription { get; set; } = string.Empty;
 }

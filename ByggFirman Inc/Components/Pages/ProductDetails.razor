@@ -1,0 +1,42 @@
+﻿@page "/products/{Id:int}"
+@using Domain.Entities
+@inject IFor_RentService RentService
+
+<PageTitle>@(product?.Name ?? "Product")</PageTitle>
+
+<a href="/products" class="btn btn-outline-secondary mb-4">&larr; Back to products</a>
+
+@if (loading)
+{
+    <p>Loading...</p>
+}
+else if (product is null)
+{
+    <div class="alert alert-warning">Product not found.</div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-7">
+            <h1>@product.Name</h1>
+            <p class="lead">@product.Description</p>
+            <p>@product.DetailedDescription</p>
+            <p class="fw-bold fs-4">@product.HourlyRate.ToString("N0") kr/h</p>
+            <span class="badge bg-secondary">@product.Amount available</span>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private For_Rent? product;
+    private bool loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loading = true;
+        product = await RentService.GetFor_RentByIdAsync(Id);
+        loading = false;
+    }
+}
