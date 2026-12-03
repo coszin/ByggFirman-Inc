@@ -1,5 +1,5 @@
 ﻿@page "/employee-page"
-@rendermode InteractiveServer
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
 @attribute [Authorize]
 
 @using Application.Interfaces

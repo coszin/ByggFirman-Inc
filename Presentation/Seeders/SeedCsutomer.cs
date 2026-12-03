@@ -61,6 +61,7 @@ public static class SeedCsutomer
                     FullName = fullName
                 };
 
+                //PASSWORD FOR SEEDED CUSTOEMRS
                 var createResult = await userManager.CreateAsync(user, "Employee-2026!");
                 if (!createResult.Succeeded)
                 {
