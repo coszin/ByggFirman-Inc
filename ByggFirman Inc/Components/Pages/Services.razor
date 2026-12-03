@@ -1,0 +1,93 @@
+﻿@page "/services"
+@using Domain.Entities
+@rendermode InteractiveServer
+@inject IServiceService ServiceService
+
+<PageTitle>Services</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Services</h1>
+    <a href="/productsServicesHome" class="btn btn-outline-secondary">Back</a>
+</div>
+
+@if (services is null)
+{
+    <div class="text-center my-5">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2">Loading...</p>
+    </div>
+}
+else
+{
+    <input class="form-control mb-4" placeholder="Search services..."
+           value="@searchText" @oninput="OnSearch" />
+
+    @if (filtered.Count == 0)
+    {
+        <p class="text-muted">No services found.</p>
+    }
+    else
+    {
+		<div class="page-content">
+            <div class="row">
+                @foreach (var service in PagedItems)
+                {
+                    <div class="col-sm-6 col-lg-4 col-xl-3 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">@service.Name</h5>
+                                <p class="card-text text-muted description-clamp">@service.Description</p>
+                            </div>
+                            <div class="card-footer">
+                                <span class="fw-bold">@service.HourlyRate.ToString("N0") kr/h</span>
+                                <a href="/services/@service.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+		<div class="pager-bar">
+            <Pager CurrentPage="currentPage" TotalPages="TotalPages" PageChanged="GoToPage" />
+        </div>
+    }
+}
+
+@code {
+    private const int PageSize = 12;
+
+    private IEnumerable<Service>? services;
+    private List<Service> filtered = new();
+    private string searchText = "";
+    private int currentPage = 1;
+
+    private int TotalPages => (int)Math.Ceiling(filtered.Count / (double)PageSize);
+
+    private IEnumerable<Service> PagedItems =>
+        filtered.Skip((currentPage - 1) * PageSize).Take(PageSize);
+
+    protected override async Task OnInitializedAsync()
+    {
+        services = await ServiceService.GetAllServicesAsync();
+        ApplyFilter();
+    }
+
+    private void OnSearch(ChangeEventArgs e)
+    {
+        searchText = e.Value?.ToString() ?? "";
+        currentPage = 1;
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        filtered = (services ?? Enumerable.Empty<Service>())
+            .Where(s => string.IsNullOrWhiteSpace(searchText)
+                     || s.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                     || s.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    private void GoToPage(int page) => currentPage = page;
+}

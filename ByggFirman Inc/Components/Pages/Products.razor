@@ -1,0 +1,93 @@
+﻿@page "/products"
+@using Domain.Entities
+@rendermode InteractiveServer
+@inject IFor_RentService RentService
+
+<PageTitle>Products</PageTitle>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="mb-0">Products</h1>
+    <a href="/productsServicesHome" class="btn btn-outline-secondary">Back</a>
+</div>
+
+@if (products is null)
+{
+    <div class="text-center my-5">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2">Loading...</p>
+    </div>
+}
+else
+{
+    <input class="form-control mb-4" placeholder="Search products..."
+           value="@searchText" @oninput="OnSearch" />
+
+    @if (filtered.Count == 0)
+    {
+        <p class="text-muted">No products found.</p>
+    }
+    else
+    {
+		<div class="page-content">
+            <div class="row">
+                @foreach (var product in PagedItems)
+                {
+                    <div class="col-sm-6 col-lg-4 col-xl-3 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h5 class="card-title">@product.Name</h5>
+                                <p class="card-text text-muted description-clamp">@product.Description</p>
+                            </div>
+                            <div class="card-footer d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">@product.HourlyRate.ToString("N0") kr/h</span>
+                                <span class="badge bg-secondary">@product.Amount available</span>
+                                <a href="/products/@product.Id" class="btn btn-outline-primary btn-sm">Details</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+		<div class="pager-bar">
+            <Pager CurrentPage="currentPage" TotalPages="TotalPages" PageChanged="GoToPage" />
+        </div>
+    }
+}
+
+@code {
+    private const int PageSize = 12;
+
+    private IEnumerable<For_Rent>? products;
+    private List<For_Rent> filtered = new();
+    private string searchText = "";
+    private int currentPage = 1;
+
+    private int TotalPages => (int)Math.Ceiling(filtered.Count / (double)PageSize);
+
+    private IEnumerable<For_Rent> PagedItems =>
+        filtered.Skip((currentPage - 1) * PageSize).Take(PageSize);
+
+    protected override async Task OnInitializedAsync()
+    {
+        products = await RentService.GetAllFor_RentAsync();
+        ApplyFilter();
+    }
+
+    private void OnSearch(ChangeEventArgs e)
+    {
+        searchText = e.Value?.ToString() ?? "";
+        currentPage = 1;   // back to the first page whenever the search changes
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        filtered = (products ?? Enumerable.Empty<For_Rent>())
+            .Where(p => string.IsNullOrWhiteSpace(searchText)
+                     || p.Name.Contains(searchText, StringComparison.OrdinalIgnoreCase)
+                     || p.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+            .ToList();
+    }
+
+    private void GoToPage(int page) => currentPage = page;
+}

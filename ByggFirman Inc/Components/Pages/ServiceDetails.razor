@@ -1,0 +1,41 @@
+﻿@page "/services/{Id:int}"
+@using Domain.Entities
+@inject IServiceService ServiceService
+
+<PageTitle>@(service?.Name ?? "Service")</PageTitle>
+
+<a href="/services" class="btn btn-outline-secondary mb-4">&larr; Back to services</a>
+
+@if (loading)
+{
+    <p>Loading...</p>
+}
+else if (service is null)
+{
+    <div class="alert alert-warning">Service not found.</div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-7">
+            <h1>@service.Name</h1>
+            <p class="lead">@service.Description</p>
+            <p>@service.DetailedDescription</p>
+            <p class="fw-bold fs-4">@service.HourlyRate.ToString("N0") kr/h</p>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Service? service;
+    private bool loading = true;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        loading = true;
+        service = await ServiceService.GetServiceAsync(Id);   // use your real method name
+        loading = false;
+    }
+}
