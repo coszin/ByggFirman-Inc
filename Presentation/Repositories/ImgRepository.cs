@@ -10,20 +10,23 @@ namespace Infrastructure.Repositories;
 
 public class ImgRepository : IImgRepository
 {
-    private readonly ApplicationDbContext _db;
-    public ImgRepository(ApplicationDbContext db)
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+
+    public ImgRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _db = db;
+        _dbFactory = dbFactory;
     }
     public async Task CreateAsync(Img img)
     {
-        _db.imgs.Add(img);
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.imgs.Add(img);
+        await db.SaveChangesAsync();
     }
 
     public async Task<Img> UpdateAsync(Img img)
     {
-        var ExistingImg = await _db.imgs
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var ExistingImg = await db.imgs
             .FirstOrDefaultAsync(i => i.Id == img.Id);
 
         if (ExistingImg is null)
@@ -33,31 +36,34 @@ public class ImgRepository : IImgRepository
 
         ExistingImg.ImgData = img.ImgData;
 
-        await _db.SaveChangesAsync();
+        await db.SaveChangesAsync();
         return ExistingImg;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var img = await _db.imgs.FirstOrDefaultAsync(s => s.Id == id);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var img = await db.imgs.FirstOrDefaultAsync(s => s.Id == id);
         if (img is null)
         {
             return false;
         }
 
-        _db.imgs.Remove(img);
-        await _db.SaveChangesAsync();
+        db.imgs.Remove(img);
+        await db.SaveChangesAsync();
         return true;
     }
 
     public async Task<Img> GetImgByIdAsync(int id)
     {
-        return await _db.imgs
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.imgs
             .FirstOrDefaultAsync(s => s.Id == id);
     }
 
     public async Task<IEnumerable<Img>> GetAllImgAsync()
     {
-        return await _db.imgs.ToListAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.imgs.ToListAsync();
     }
 }

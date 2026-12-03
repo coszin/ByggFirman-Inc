@@ -10,21 +10,24 @@ namespace Infrastructure.Repositories;
 
 public class LazyWorkerRepository : ILazyWorkerRepository
 {
-    private readonly ApplicationDbContext _db;
-    public LazyWorkerRepository(ApplicationDbContext db)
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+
+    public LazyWorkerRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _db = db;
+        _dbFactory = dbFactory;
     }
 
     public async Task CreateAsync(LazyWorker lazyWorker)
     {
-        _db.lazyWorkers.Add(lazyWorker);
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.lazyWorkers.Add(lazyWorker);
+        await db.SaveChangesAsync();
     }
 
     public async Task<LazyWorker> UpdateAsync(LazyWorker lazyWorker)
     {
-        var ExistinglazyWorker = await _db.lazyWorkers
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var ExistinglazyWorker = await db.lazyWorkers
             .FirstOrDefaultAsync(s => s.Id == lazyWorker.Id);
 
         if (ExistinglazyWorker is null)
@@ -37,32 +40,35 @@ public class LazyWorkerRepository : ILazyWorkerRepository
         ExistinglazyWorker.StartDate = lazyWorker.StartDate;
         ExistinglazyWorker.EndDate = lazyWorker.EndDate;
 
-        await _db.SaveChangesAsync();
+        await db.SaveChangesAsync();
         return ExistinglazyWorker;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var LazyWorkers = await _db.lazyWorkers.FirstOrDefaultAsync(s => s.Id == id);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var LazyWorkers = await db.lazyWorkers.FirstOrDefaultAsync(s => s.Id == id);
         if (LazyWorkers is null)
         {
             return false;
         }
 
-        _db.lazyWorkers.Remove(LazyWorkers);
-        await _db.SaveChangesAsync();
+        db.lazyWorkers.Remove(LazyWorkers);
+        await db.SaveChangesAsync();
         return true;
     }
 
     public async Task<LazyWorker> GetlazyWorkerByEmployeeAsync(Employee employee)
     {
-        return await _db.lazyWorkers
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.lazyWorkers
             .Include(s => s.EmployeeId)
             .FirstOrDefaultAsync(s => s.EmployeeId == employee.Id);
     }
 
     public async Task<IEnumerable<LazyWorker>> GetAllLazyWorkersAsync()
     {
-        return await _db.lazyWorkers.ToListAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.lazyWorkers.ToListAsync();
     }
 }
