@@ -12,11 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-<<<<<<<< HEAD:Presentation/Migrations/20261203115211_SeedData.Designer.cs
-    [Migration("20261203115211_SeedData")]
-========
     [Migration("20261203114631_SeedData")]
->>>>>>>> Fixing Conflicts:Presentation/Migrations/20261203114631_SeedData.Designer.cs
     partial class SeedData
     {
         /// <inheritdoc />
