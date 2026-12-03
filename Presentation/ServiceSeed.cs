@@ -13,7 +13,7 @@ public static class ServiceSeed
         modelBuilder.Entity<Service>().HasData(
             new Service
             {
-                Id = 1,
+                Id = 3,
                 Name = "Roof renovation",
                 HourlyRate = 650,
                 Description = "Repair and replacement of roofs.",
@@ -21,7 +21,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 2,
+                Id = 4,
                 Name = "Bathroom renovation",
                 HourlyRate = 700,
                 Description = "Complete bathroom remodels.",
@@ -29,7 +29,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 3,
+                Id = 5,
                 Name = "Painting",
                 HourlyRate = 450,
                 Description = "Interior and exterior painting.",
@@ -37,7 +37,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 4,
+                Id = 6,
                 Name = "Kitchen renovation",
                 HourlyRate = 720,
                 Description = "Cabinets, countertops and fittings.",
@@ -45,7 +45,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 5,
+                Id = 7,
                 Name = "Flooring",
                 HourlyRate = 520,
                 Description = "Laminate, parquet and vinyl floors.",
@@ -53,7 +53,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 6,
+                Id = 8,
                 Name = "Tiling",
                 HourlyRate = 600,
                 Description = "Wall and floor tiles.",
@@ -61,7 +61,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 7,
+                Id = 9,
                 Name = "Plumbing",
                 HourlyRate = 680,
                 Description = "Pipes, taps and drainage.",
@@ -69,7 +69,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 8,
+                Id = 10,
                 Name = "Electrical work",
                 HourlyRate = 690,
                 Description = "Wiring, outlets and lighting.",
@@ -77,7 +77,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 9,
+                Id = 11,
                 Name = "Window installation",
                 HourlyRate = 580,
                 Description = "New windows and frames.",
@@ -85,7 +85,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 10,
+                Id = 12,
                 Name = "Door installation",
                 HourlyRate = 560,
                 Description = "Interior and exterior doors.",
@@ -93,7 +93,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 11,
+                Id = 13,
                 Name = "Facade renovation",
                 HourlyRate = 640,
                 Description = "Plaster, paint and cladding.",
@@ -101,7 +101,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 12,
+                Id = 14,
                 Name = "Insulation",
                 HourlyRate = 500,
                 Description = "Walls, attics and floors.",
@@ -109,7 +109,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 13,
+                Id = 15,
                 Name = "Drywall",
                 HourlyRate = 480,
                 Description = "Plasterboard and finishing.",
@@ -117,7 +117,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 14,
+                Id = 16,
                 Name = "Carpentry",
                 HourlyRate = 590,
                 Description = "Custom woodwork and framing.",
@@ -125,7 +125,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 15,
+                Id = 17,
                 Name = "Deck building",
                 HourlyRate = 610,
                 Description = "Wooden and composite decks.",
@@ -133,7 +133,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 16,
+                Id = 18,
                 Name = "Fence installation",
                 HourlyRate = 470,
                 Description = "Fences and gates.",
@@ -141,7 +141,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 17,
+                Id = 19,
                 Name = "Demolition",
                 HourlyRate = 540,
                 Description = "Controlled demolition and removal.",
@@ -149,7 +149,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 18,
+                Id = 20,
                 Name = "Foundation work",
                 HourlyRate = 750,
                 Description = "Foundations and drainage.",
@@ -157,7 +157,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 19,
+                Id = 21,
                 Name = "Concrete work",
                 HourlyRate = 620,
                 Description = "Slabs, steps and walls.",
@@ -165,7 +165,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 20,
+                Id = 22,
                 Name = "Masonry",
                 HourlyRate = 630,
                 Description = "Brick and stone work.",
@@ -173,7 +173,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 21,
+                Id = 23,
                 Name = "Gutter installation",
                 HourlyRate = 460,
                 Description = "Gutters and downpipes.",
@@ -181,7 +181,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 22,
+                Id = 24,
                 Name = "Attic conversion",
                 HourlyRate = 710,
                 Description = "Turn an attic into living space.",
@@ -189,7 +189,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 23,
+                Id = 25,
                 Name = "Basement finishing",
                 HourlyRate = 690,
                 Description = "Moisture protection and finishing.",
@@ -197,7 +197,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 24,
+                Id = 26,
                 Name = "Ventilation",
                 HourlyRate = 570,
                 Description = "Ventilation systems and ducts.",
@@ -205,7 +205,7 @@ public static class ServiceSeed
             },
             new Service
             {
-                Id = 25,
+                Id = 27,
                 Name = "Site cleanup",
                 HourlyRate = 380,
                 Description = "Cleaning and waste removal after work.",

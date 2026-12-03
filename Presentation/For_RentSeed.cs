@@ -13,7 +13,7 @@ public static class For_RentSeed
         modelBuilder.Entity<For_Rent>().HasData(
             new For_Rent
             {
-                Id = 1,
+                Id = 3,
                 Name = "Mini excavator",
                 HourlyRate = 900,
                 Amount = 2,
@@ -22,7 +22,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 2,
+                Id = 4,
                 Name = "Scaffolding",
                 HourlyRate = 150,
                 Amount = 10,
@@ -31,7 +31,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 3,
+                Id = 5,
                 Name = "Concrete mixer",
                 HourlyRate = 120,
                 Amount = 4,
@@ -40,7 +40,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 4,
+                Id = 6,
                 Name = "Skid steer loader",
                 HourlyRate = 850,
                 Amount = 2,
@@ -49,7 +49,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 5,
+                Id = 7,
                 Name = "Telehandler",
                 HourlyRate = 950,
                 Amount = 1,
@@ -58,7 +58,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 6,
+                Id = 8,
                 Name = "Scissor lift",
                 HourlyRate = 400,
                 Amount = 3,
@@ -67,7 +67,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 7,
+                Id = 9,
                 Name = "Plate compactor",
                 HourlyRate = 180,
                 Amount = 5,
@@ -76,7 +76,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 8,
+                Id = 10,
                 Name = "Jackhammer",
                 HourlyRate = 160,
                 Amount = 4,
@@ -85,7 +85,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 9,
+                Id = 11,
                 Name = "Generator 5 kW",
                 HourlyRate = 140,
                 Amount = 3,
@@ -94,7 +94,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 10,
+                Id = 12,
                 Name = "Air compressor",
                 HourlyRate = 130,
                 Amount = 3,
@@ -103,7 +103,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 11,
+                Id = 13,
                 Name = "Tile cutter",
                 HourlyRate = 90,
                 Amount = 6,
@@ -112,7 +112,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 12,
+                Id = 14,
                 Name = "Floor sander",
                 HourlyRate = 110,
                 Amount = 2,
@@ -121,7 +121,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 13,
+                Id = 15,
                 Name = "Wall saw",
                 HourlyRate = 300,
                 Amount = 1,
@@ -130,7 +130,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 14,
+                Id = 16,
                 Name = "Dump trailer",
                 HourlyRate = 200,
                 Amount = 3,
@@ -139,7 +139,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 15,
+                Id = 17,
                 Name = "Pressure washer",
                 HourlyRate = 100,
                 Amount = 5,
@@ -148,7 +148,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 16,
+                Id = 18,
                 Name = "Site fence panels",
                 HourlyRate = 30,
                 Amount = 40,
@@ -157,7 +157,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 17,
+                Id = 19,
                 Name = "Construction heater",
                 HourlyRate = 120,
                 Amount = 4,
@@ -166,7 +166,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 18,
+                Id = 20,
                 Name = "Dehumidifier",
                 HourlyRate = 80,
                 Amount = 6,
@@ -175,7 +175,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 19,
+                Id = 21,
                 Name = "Laser level",
                 HourlyRate = 60,
                 Amount = 5,
@@ -184,7 +184,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 20,
+                Id = 22,
                 Name = "Trench roller",
                 HourlyRate = 350,
                 Amount = 1,
@@ -193,7 +193,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 21,
+                Id = 23,
                 Name = "Core drill",
                 HourlyRate = 170,
                 Amount = 2,
@@ -202,7 +202,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 22,
+                Id = 24,
                 Name = "Mobile crane",
                 HourlyRate = 1100,
                 Amount = 1,
@@ -211,7 +211,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 23,
+                Id = 25,
                 Name = "Work platform",
                 HourlyRate = 70,
                 Amount = 8,
@@ -220,7 +220,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 24,
+                Id = 26,
                 Name = "Pallet truck",
                 HourlyRate = 40,
                 Amount = 6,
@@ -229,7 +229,7 @@ public static class For_RentSeed
             },
             new For_Rent
             {
-                Id = 25,
+                Id = 27,
                 Name = "Dumpster 10 m³",
                 HourlyRate = 60,
                 Amount = 10,
