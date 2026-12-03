@@ -42,7 +42,11 @@ namespace ByggFirman_Inc.Components.Pages
 
             if (principal.Identity?.IsAuthenticated == true)
             {
-                currentUser = await UserManager.GetUserAsync(principal);
+                await using var scope = ScopeFactory.CreateAsyncScope();
+                var userManager = scope.ServiceProvider
+                    .GetRequiredService<UserManager<ApplicationUser>>();
+
+                currentUser = await userManager.GetUserAsync(principal);
 
                 if (currentUser is not null)
                 {
@@ -62,7 +66,7 @@ namespace ByggFirman_Inc.Components.Pages
                     customerRows.Clear();
                     foreach (var customer in customers)
                     {
-                        var customerUser = await UserManager.FindByIdAsync(customer.AspNetUser_Id);
+                        var customerUser = await userManager.FindByIdAsync(customer.AspNetUser_Id);
                         companyNames.TryGetValue(customer.CompanyID, out var companyName);
                         customerRows.Add(new CustomerRow(
                             customer.Id,
