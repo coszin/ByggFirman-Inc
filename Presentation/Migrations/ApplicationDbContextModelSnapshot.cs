@@ -275,7 +275,7 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 3,
                             Amount = 2,
                             Description = "Mini excavator, 3 tons.",
                             DetailedDescription = "A compact 3-ton excavator that fits through narrow gates and works well in gardens and tight building sites. Suitable for digging foundations, trenches and drainage. Operator not included.",
@@ -284,7 +284,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 4,
                             Amount = 10,
                             Description = "Scaffolding set, per section.",
                             DetailedDescription = "Modular scaffolding rented per section, so you only pay for the length and height you need. Quick to assemble for facade, roof and painting work.",
@@ -293,7 +293,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 5,
                             Amount = 4,
                             Description = "Electric mixer, 160 liters.",
                             DetailedDescription = "Electric 160-liter mixer for mortar and concrete. Quiet and fume-free, so it can be used indoors or in enclosed areas with a power outlet nearby.",
@@ -302,7 +302,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 6,
                             Amount = 2,
                             Description = "Compact loader for tight spaces.",
                             DetailedDescription = "A compact loader that turns on the spot, ideal for moving soil, gravel and debris in tight spaces. Attachments such as pallet forks and buckets can be arranged.",
@@ -311,7 +311,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 7,
                             Amount = 1,
                             Description = "Telescopic handler, 9 m reach.",
                             DetailedDescription = "A telescopic handler with a 9 m reach for lifting materials to roofs and upper floors. Combines the work of a forklift and a small crane on uneven ground.",
@@ -320,7 +320,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 8,
                             Amount = 3,
                             Description = "Electric lift, 8 m working height.",
                             DetailedDescription = "Electric scissor lift with an 8 m working height. Quiet and emission-free, suited for indoor ceilings, ventilation work and installations at height.",
@@ -329,7 +329,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 9,
                             Amount = 5,
                             Description = "Compacting gravel and sand.",
                             DetailedDescription = "Compacts gravel, sand and crushed stone before paving or foundation work. A properly compacted base prevents settling and cracks later on.",
@@ -338,7 +338,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 10,
                             Amount = 4,
                             Description = "Electric breaker, 20 kg.",
                             DetailedDescription = "A 20 kg electric breaker for concrete, asphalt and masonry. Good for removing floors, walls and foundations. Hearing protection is recommended.",
@@ -347,7 +347,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 11,
                             Amount = 3,
                             Description = "Petrol generator for sites.",
                             DetailedDescription = "A 5 kW petrol generator that supplies power for tools and lighting where there is no mains electricity. Use outdoors only, with good ventilation.",
@@ -356,7 +356,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 12,
                             Amount = 3,
                             Description = "Portable compressor with hose.",
                             DetailedDescription = "Portable compressor with hose for nail guns, impact wrenches and spray equipment. Easy to move around the site.",
@@ -365,7 +365,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 13,
                             Amount = 6,
                             Description = "Wet tile saw.",
                             DetailedDescription = "Wet tile saw for clean, precise cuts in ceramic, porcelain and natural stone. The water keeps dust down and extends the life of the blade.",
@@ -374,7 +374,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 14,
                             Amount = 2,
                             Description = "Belt sander for wooden floors.",
                             DetailedDescription = "Belt sander for renewing wooden floors. Removes old finish and levels the surface before oiling or lacquering. Sanding paper is sold separately.",
@@ -383,7 +383,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 13,
+                            Id = 15,
                             Amount = 1,
                             Description = "Concrete wall saw.",
                             DetailedDescription = "Rail-guided concrete wall saw for door and window openings in walls. Gives straight, clean edges with little vibration. Requires water and experience to operate.",
@@ -392,7 +392,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 14,
+                            Id = 16,
                             Amount = 3,
                             Description = "Tipping trailer, 2 tons.",
                             DetailedDescription = "Tipping trailer with a 2-ton capacity for moving soil, gravel and demolition waste. Tips for fast unloading.",
@@ -401,7 +401,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 15,
+                            Id = 17,
                             Amount = 5,
                             Description = "Hot water pressure washer.",
                             DetailedDescription = "Hot water pressure washer for facades, equipment and terraces. Hot water cleans grease and dirt more efficiently than cold.",
@@ -410,7 +410,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 16,
+                            Id = 18,
                             Amount = 40,
                             Description = "Temporary fence panel, 3.5 m.",
                             DetailedDescription = "Temporary fence panels, 3.5 m each, for securing building sites and keeping the public out. Rented per panel, with stands included.",
@@ -419,7 +419,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 17,
+                            Id = 19,
                             Amount = 4,
                             Description = "Electric heater, 9 kW.",
                             DetailedDescription = "A 9 kW electric heater for keeping sites warm and helping paint, plaster and glue dry in cold weather. Needs a suitable three-phase outlet.",
@@ -428,7 +428,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 18,
+                            Id = 20,
                             Amount = 6,
                             Description = "Drying after water damage.",
                             DetailedDescription = "Dehumidifier for drying out rooms after water damage or new plaster and concrete work. Runs continuously and has a drain hose connection.",
@@ -437,7 +437,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 19,
+                            Id = 21,
                             Amount = 5,
                             Description = "Rotating laser with tripod.",
                             DetailedDescription = "Rotating laser level with tripod and receiver for accurate heights over large areas. Useful for floors, foundations and ceilings.",
@@ -446,7 +446,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 20,
+                            Id = 22,
                             Amount = 1,
                             Description = "Compaction in narrow trenches.",
                             DetailedDescription = "Compacts soil and gravel in narrow trenches where a plate compactor will not fit. Common for pipe and cable work.",
@@ -455,7 +455,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 21,
+                            Id = 23,
                             Amount = 2,
                             Description = "Diamond core drill rig.",
                             DetailedDescription = "Diamond core drill rig for clean, round holes in concrete and brick, for example for pipes, ducts and cables. Used with water cooling.",
@@ -464,7 +464,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 22,
+                            Id = 24,
                             Amount = 1,
                             Description = "Truck crane, 10 tons.",
                             DetailedDescription = "A truck-mounted crane with a 10-ton capacity for heavy lifts such as beams, prefabricated parts and machinery. Supplied with a certified operator.",
@@ -473,7 +473,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 23,
+                            Id = 25,
                             Amount = 8,
                             Description = "Mobile work platform.",
                             DetailedDescription = "Mobile work platform on wheels for reaching ceilings and walls safely without ladders. Lockable wheels and guard rails.",
@@ -482,7 +482,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 24,
+                            Id = 26,
                             Amount = 6,
                             Description = "Manual pallet truck, 2.5 tons.",
                             DetailedDescription = "Manual pallet truck rated for 2.5 tons, for moving heavy materials on level ground around a site or warehouse.",
@@ -491,7 +491,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 25,
+                            Id = 27,
                             Amount = 10,
                             Description = "Open container for waste.",
                             DetailedDescription = "Open 10 m³ container for construction and demolition waste. Placement and pickup can be arranged, and the rate is charged per hour of rental.",
@@ -613,7 +613,7 @@ namespace Infrastructure.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 3,
                             Description = "Repair and replacement of roofs.",
                             DetailedDescription = "We inspect, repair and replace roofs of all types. The price depends on roof size and material, and we always provide a quote before starting.",
                             HourlyRate = 650m,
@@ -621,7 +621,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 4,
                             Description = "Complete bathroom remodels.",
                             DetailedDescription = "Complete bathroom remodels from demolition to finished surfaces, including waterproofing, tiling and fittings. We coordinate the different trades for you.",
                             HourlyRate = 700m,
@@ -629,7 +629,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 5,
                             Description = "Interior and exterior painting.",
                             DetailedDescription = "Interior and exterior painting for homes and businesses. Includes preparation, such as scraping, filling and priming, so the finish lasts.",
                             HourlyRate = 450m,
@@ -637,7 +637,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 6,
                             Description = "Cabinets, countertops and fittings.",
                             DetailedDescription = "We install cabinets, countertops, appliances and fittings, and handle the adjustments to plumbing, electricity and walls that a new kitchen needs.",
                             HourlyRate = 720m,
@@ -645,7 +645,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 7,
                             Description = "Laminate, parquet and vinyl floors.",
                             DetailedDescription = "Laying of laminate, parquet and vinyl floors, including leveling of the subfloor and finishing with baseboards and thresholds.",
                             HourlyRate = 520m,
@@ -653,7 +653,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 8,
                             Description = "Wall and floor tiles.",
                             DetailedDescription = "Precise tiling of walls and floors in bathrooms, kitchens and entrances. Works with ceramic, porcelain and natural stone.",
                             HourlyRate = 600m,
@@ -661,7 +661,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 9,
                             Description = "Pipes, taps and drainage.",
                             DetailedDescription = "Installation and repair of pipes, taps, toilets and drainage. We can also help with leaks and replacing old pipework.",
                             HourlyRate = 680m,
@@ -669,7 +669,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 10,
                             Description = "Wiring, outlets and lighting.",
                             DetailedDescription = "Wiring, outlets, fuse boxes and lighting installations carried out by authorized electricians, in new builds and renovations.",
                             HourlyRate = 690m,
@@ -677,7 +677,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 11,
                             Description = "New windows and frames.",
                             DetailedDescription = "Replacement and installation of windows and frames, with attention to airtightness, insulation and a neat finish inside and out.",
                             HourlyRate = 580m,
@@ -685,7 +685,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 12,
                             Description = "Interior and exterior doors.",
                             DetailedDescription = "Installation of interior and exterior doors, including frames, hinges, locks and adjustments so the door opens and closes smoothly.",
                             HourlyRate = 560m,
@@ -693,7 +693,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 13,
                             Description = "Plaster, paint and cladding.",
                             DetailedDescription = "Renovation of facades with plaster, paint or cladding. We repair damage and moisture problems before finishing the surface.",
                             HourlyRate = 640m,
@@ -701,7 +701,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 14,
                             Description = "Walls, attics and floors.",
                             DetailedDescription = "Insulation of walls, attics and floors to lower heating costs and improve comfort. We help choose a material that suits the building.",
                             HourlyRate = 500m,
@@ -709,7 +709,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 13,
+                            Id = 15,
                             Description = "Plasterboard and finishing.",
                             DetailedDescription = "Mounting of plasterboard walls and ceilings, with filling and sanding so the surface is ready for painting or wallpaper.",
                             HourlyRate = 480m,
@@ -717,7 +717,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 14,
+                            Id = 16,
                             Description = "Custom woodwork and framing.",
                             DetailedDescription = "Custom woodwork such as built-in cabinets, stairs and framing, as well as general carpentry on renovation and building projects.",
                             HourlyRate = 590m,
@@ -725,7 +725,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 15,
+                            Id = 17,
                             Description = "Wooden and composite decks.",
                             DetailedDescription = "We design and build decks in wood or composite, including railings and stairs. We advise on materials that suit your climate and maintenance wishes.",
                             HourlyRate = 610m,
@@ -733,7 +733,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 16,
+                            Id = 18,
                             Description = "Fences and gates.",
                             DetailedDescription = "Installation of fences and gates in wood, metal or composite. Includes setting posts so the fence stays straight over time.",
                             HourlyRate = 470m,
@@ -741,7 +741,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 17,
+                            Id = 19,
                             Description = "Controlled demolition and removal.",
                             DetailedDescription = "Controlled demolition of walls, floors and fittings, with sorting and removal of the waste. We protect the parts of the building that remain.",
                             HourlyRate = 540m,
@@ -749,7 +749,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 18,
+                            Id = 20,
                             Description = "Foundations and drainage.",
                             DetailedDescription = "New foundations, repairs and drainage around the base of a building. Proper drainage protects against moisture and damage.",
                             HourlyRate = 750m,
@@ -757,7 +757,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 19,
+                            Id = 21,
                             Description = "Slabs, steps and walls.",
                             DetailedDescription = "Casting of slabs, steps and walls, including formwork and reinforcement. Suitable for garages, patios and foundations.",
                             HourlyRate = 620m,
@@ -765,7 +765,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 20,
+                            Id = 22,
                             Description = "Brick and stone work.",
                             DetailedDescription = "Brick and stone work for walls, fireplaces and garden features, including repointing and repair of old masonry.",
                             HourlyRate = 630m,
@@ -773,7 +773,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 21,
+                            Id = 23,
                             Description = "Gutters and downpipes.",
                             DetailedDescription = "Installation and replacement of gutters and downpipes so rainwater is led away from the walls and foundation.",
                             HourlyRate = 460m,
@@ -781,7 +781,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 22,
+                            Id = 24,
                             Description = "Turn an attic into living space.",
                             DetailedDescription = "We convert unused attics into bedrooms, offices or other living space, including insulation, windows, stairs and finished surfaces.",
                             HourlyRate = 710m,
@@ -789,7 +789,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 23,
+                            Id = 25,
                             Description = "Moisture protection and finishing.",
                             DetailedDescription = "Finishing of basements into usable rooms. We start with moisture protection and insulation before walls, floors and lighting.",
                             HourlyRate = 690m,
@@ -797,7 +797,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 24,
+                            Id = 26,
                             Description = "Ventilation systems and ducts.",
                             DetailedDescription = "Installation and adjustment of ventilation systems and ducts for a healthier indoor climate in homes and workplaces.",
                             HourlyRate = 570m,
@@ -805,7 +805,7 @@ namespace Infrastructure.Migrations
                         },
                         new
                         {
-                            Id = 25,
+                            Id = 27,
                             Description = "Cleaning and waste removal after work.",
                             DetailedDescription = "Cleaning and waste removal after construction work, so the site is left tidy. Also available as a separate service.",
                             HourlyRate = 380m,

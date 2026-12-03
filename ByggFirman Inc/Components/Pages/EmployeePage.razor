@@ -1,6 +1,6 @@
 ﻿@page "/employee-page"
 @rendermode InteractiveServer
-@attribute [Authorize]
+@attribute [Authorize(Roles="Admin,HR,Sales")]
 
 @using Application.Interfaces
 @using Domain.Entities
