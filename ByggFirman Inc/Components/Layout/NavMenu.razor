@@ -6,7 +6,7 @@
 
 @inject NavigationManager NavigationManager
 @inject AuthenticationStateProvider AuthenticationStateProvider
-@inject UserManager<ApplicationUser> UserManager
+@inject IServiceScopeFactory ScopeFactory
 
 <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
@@ -59,7 +59,7 @@
 
                 <div class="nav-item px-3">
                     <NavLink class="nav-link" href="Customer-Support">
-                        <span class="bi bi-box-arrow-in-right-nav-menu" aria-hidden="true"></span> Customer Support
+                        <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Customer Support
                     </NavLink>
                 </div>
 
@@ -104,7 +104,11 @@
 
         if (principal.Identity?.IsAuthenticated == true)
         {
-            var user = await UserManager.GetUserAsync(principal);
+            await using var scope = ScopeFactory.CreateAsyncScope();
+            var userManager = scope.ServiceProvider
+                .GetRequiredService<UserManager<ApplicationUser>>();
+            var user = await userManager.GetUserAsync(principal);
+
             if (user is not null)
             {
                 fullName = !string.IsNullOrWhiteSpace(user.FullName)

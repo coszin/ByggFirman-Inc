@@ -12,36 +12,40 @@ namespace Infrastructure.Repositories;
 
 public class CompanyRepository : ICompanyRepository
 {
-    private readonly ApplicationDbContext _db;
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
 
-    public CompanyRepository(ApplicationDbContext db)
+    public CompanyRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _db = db;
+        _dbFactory = dbFactory;
     }
 
     public async Task CreateAsync(Company company)
     {
-        _db.Companies.Add(company);
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.Companies.Add(company);
+        await db.SaveChangesAsync();
     }
 
     public async Task<Company> GetByIdAsync(int id)
     {
-        return await _db.Companies.FindAsync(id);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.Companies.FindAsync(id);
     }
 
     public async Task UpdateAsync(Company company)
     {
-        _db.Companies.Update(company);
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.Companies.Update(company);
+        await db.SaveChangesAsync();
     }
     public async Task<bool> DeleteAsync(Company company)
     {
-        var Company = await _db.Companies.FindAsync(company.Id);
-        if (company != null)
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var existingCompany = await db.Companies.FindAsync(company.Id);
+        if (existingCompany != null)
         {
-            _db.Companies.Remove(company);
-            await _db.SaveChangesAsync();
+            db.Companies.Remove(existingCompany);
+            await db.SaveChangesAsync();
             return true;
         }
         else
@@ -52,7 +56,8 @@ public class CompanyRepository : ICompanyRepository
 
     public async Task<List<Company>> GetAllAsync()
     {
-        return await _db.Companies.ToListAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.Companies.ToListAsync();
     }
 
 }

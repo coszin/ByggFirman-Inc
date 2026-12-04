@@ -10,19 +10,22 @@ namespace Infrastructure.Repositories;
 
 public class InfoRepository : IInfoRepository
 {
-    private readonly ApplicationDbContext _db;
-    public InfoRepository(ApplicationDbContext db)
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
+
+    public InfoRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _db = db;
+        _dbFactory = dbFactory;
     }
     public async Task CreateAsync(Info info)
     {
-        _db.infos.Add(info);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.infos.Add(info);
     }
 
     public async Task<Info> UpdateAsync(Info info)
     {
-        var ExistingInfo = await _db.infos
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var ExistingInfo = await db.infos
             .FirstOrDefaultAsync(i => i.Id == info.Id);
 
         if (ExistingInfo is null)
@@ -35,36 +38,40 @@ public class InfoRepository : IInfoRepository
         ExistingInfo.TaxBracket = info.TaxBracket;
         ExistingInfo.VacationDays = info.VacationDays;
 
-        await _db.SaveChangesAsync();
+        await db.SaveChangesAsync();
         return ExistingInfo;
     }
 
     public async Task<bool> DeleteAsync(int id)
     {
-        var info = await _db.infos.FirstOrDefaultAsync(s => s.Id == id);
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        var info = await db.infos.FirstOrDefaultAsync(s => s.Id == id);
         if (info is null)
         {
             return false;
         }
 
-        _db.infos.Remove(info);
+        db.infos.Remove(info);
         return true;
     }
 
     public async Task<Info> GetInfoByEmployeeAsync(Employee employee)
     {
-        return await _db.infos
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.infos
             .Include(s => s.employee)
             .FirstOrDefaultAsync(s => s.employee.Id == employee.Id);
     }
 
     public async Task<IEnumerable<Info>> GetAllInfoAsync()
     {
-        return await _db.infos.ToListAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.infos.ToListAsync();
     }
 
     public async Task SaveChangesAsync()
     {
-        await _db.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        await db.SaveChangesAsync();
     }
 }

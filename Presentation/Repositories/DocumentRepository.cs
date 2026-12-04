@@ -10,45 +10,51 @@ namespace Infrastructure.Repositories;
 
 public class DocumentRepository : IDocumentRepository
 {
-    private readonly ApplicationDbContext _context;
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
 
-    public DocumentRepository(ApplicationDbContext context)
+    public DocumentRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _context = context;
+        _dbFactory = dbFactory;
     }
 
     public async Task CreateAsync(Document document)
     {
-        _context.documents.Add(document);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.documents.Add(document);
+        await db.SaveChangesAsync();
     }
 
     public async Task DeleteAsync(Document document)
     {
-        _context.documents.Remove(document);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.documents.Remove(document);
+        await db.SaveChangesAsync();
     }
 
     public async Task<List<Document>> GetAllAsync()
     {
-        return await _context.documents
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.documents
             .ToListAsync();
     }
 
     public async Task<Document?> GetByIdAsync(int id)
     {
-        return await _context.documents
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.documents
             .FirstOrDefaultAsync(d => d.Id == id);
     }
 
     public async Task UpdateAsync(Document document)
     {
-        _context.documents.Update(document);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.documents.Update(document);
+        await db.SaveChangesAsync();
     }
 
     public async Task SaveChangesAsync()
     {
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        await db.SaveChangesAsync();
     }
 }

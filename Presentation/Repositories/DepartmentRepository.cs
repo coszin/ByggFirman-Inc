@@ -10,46 +10,52 @@ namespace Infrastructure.Repositories;
 
 public class DepartmentRepository : IDepartmentRepository
 {
-    private readonly ApplicationDbContext _context;
+    private readonly IDbContextFactory<ApplicationDbContext> _dbFactory;
 
-    public DepartmentRepository(ApplicationDbContext context)
+    public DepartmentRepository(IDbContextFactory<ApplicationDbContext> dbFactory)
     {
-        _context = context;
+        _dbFactory = dbFactory;
     }
 
     public async Task CreateAsync(Department department)
     {
-        _context.departments.Add(department);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.departments.Add(department);
+        await db.SaveChangesAsync();
     }
 
     public async Task DeleteAsync(Department department)
     {
-        _context.departments.Remove(department);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.departments.Remove(department);
+        await db.SaveChangesAsync();
     }
 
     public async Task<List<Department>> GetAllAsync()
     {
-        return await _context.departments
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.departments
             .OrderByDescending(d => d.employees.Count())
             .ToListAsync();
     }
 
     public async Task<Department?> GetByIdAsync(int id)
     {
-        return await _context.departments
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        return await db.departments
             .FirstOrDefaultAsync(d => d.Id == id);
     }
 
     public async Task UpdateAsync(Department department)
     {
-        _context.departments.Update(department);
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        db.departments.Update(department);
+        await db.SaveChangesAsync();
     }
 
     public async Task SaveChangesAsync()
     {
-        await _context.SaveChangesAsync();
+        await using var db = await _dbFactory.CreateDbContextAsync();
+        await db.SaveChangesAsync();
     }
 }
