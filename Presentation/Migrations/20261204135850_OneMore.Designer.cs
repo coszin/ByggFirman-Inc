@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261204111649_SeededMoreUsers")]
-    partial class SeededMoreUsers
+    [Migration("20261204135850_OneMore")]
+    partial class OneMore
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -189,8 +189,8 @@ namespace Infrastructure.Migrations
                         .HasColumnType("decimal(8,2)");
 
                     b.Property<decimal>("Hours")
-                        .HasPrecision(5, 2)
-                        .HasColumnType("decimal(5,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<int?>("ServiceId")
                         .HasColumnType("int");

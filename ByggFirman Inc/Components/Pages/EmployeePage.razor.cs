@@ -24,18 +24,13 @@ namespace ByggFirman_Inc.Components.Pages
         private bool offerSubmitSucceeded;
         private bool isCustomerListVisible = false;
 
-        private string selectedOfferType = "Service";
         private string offerFormMessage = string.Empty;
         private readonly string[] dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
-        private int selectedOfferItemId;
-        private int selectedOfferCustomerId;
         private const int CustomerPageSize = 5;
         private int customerCurrentPage = 1;
         private int CustomerPageCount => Math.Max(1, (int)Math.Ceiling(customerRows.Count / (double)CustomerPageSize));
         
-        private DateTime offerStartDate = DateTime.Today;
-        private DateTime offerEndDate = DateTime.Today;
         private DateTime currentMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
 
         private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
