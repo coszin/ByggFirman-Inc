@@ -25,12 +25,15 @@ namespace ByggFirman_Inc.Components.Pages
 
         private readonly List<CustomerRow> CustomerRows = new List<CustomerRow>();
         private readonly List<EmployeeRow> EmployeeRows = new List<EmployeeRow>();
+        private readonly List<ProductAndServiceRow> ProductRows = new List<ProductAndServiceRow>();
+        private readonly List<ProductAndServiceRow> ServiceRows = new List<ProductAndServiceRow>();
 
         private const int PageSize = 5;
         private int CurrentPage = 1;
         private int PageCount => Math.Max(1, (int)Math.Ceiling(CustomerRows.Count / (double)PageSize));
         private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
         private sealed record EmployeeRow(int Id, string Name, string UserName, string Email, string CompanyName);
+        private sealed record ProductAndServiceRow(int Id, string Name, string HourlyRate, string Description, string DetailedDescription);
 
         protected override async Task OnInitializedAsync()
         {
@@ -42,6 +45,8 @@ namespace ByggFirman_Inc.Components.Pages
                 await using var scope = ScopeFactory.CreateAsyncScope();
                 var userManager = scope.ServiceProvider
                     .GetRequiredService<UserManager<ApplicationUser>>();
+
+                //CUSTOEMR
 
                 var customers = await CustomerService.GetAllAsync();
                 var companies = await CompanyService.GetAllAsync();
@@ -63,6 +68,8 @@ namespace ByggFirman_Inc.Components.Pages
                 }
                 CustomerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
 
+                //EMPLOYEE
+
                 var employees = await EmployeeService.GetAllEmployeesAsync();
 
                 foreach (var employee in employees)
@@ -76,15 +83,51 @@ namespace ByggFirman_Inc.Components.Pages
                         "Byggfirman Inc" ?? string.Empty));
                 }
                 EmployeeRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+
+                //PRODUCTS
+
+                var Products = await For_RentService.GetAllFor_RentAsync();
+
+                foreach (var Product in Products)
+                {
+                    ProductRows.Add(new ProductAndServiceRow(
+                        Product.Id,
+                        Product?.Name ?? string.Empty,
+                        Product?.HourlyRate.ToString() ?? string.Empty,
+                        Product?.Description ?? string.Empty,
+                        Product?.DetailedDescription ?? string.Empty));
+                }
+                ProductRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+
+                //SERVICES
+
+                var Services = await ServiceService.GetAllServicesAsync();
+
+                foreach (var Service in Services)
+                {
+                    ServiceRows.Add(new ProductAndServiceRow(
+                        Service.Id,
+                        Service?.Name ?? string.Empty,
+                        Service?.HourlyRate.ToString() ?? string.Empty,
+                        Service?.Description ?? string.Empty,
+                        Service?.DetailedDescription ?? string.Empty));
+                }
+                ServiceRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
             }
         }
 
 
 
 
-        private void ShowProducts() { VisibleProducts = !VisibleProducts; }
+        private void ShowProducts() 
+        { VisibleProducts = !VisibleProducts; 
+          CurrentPage = 1;
+        }
 
-        private void ShowServices() { VisibleServices = !VisibleServices; }
+        private void ShowServices() 
+        { VisibleServices = !VisibleServices; 
+          CurrentPage = 1;
+        }
 
         private void ShowEmployees() 
         { VisibleEmployees = !VisibleEmployees;
