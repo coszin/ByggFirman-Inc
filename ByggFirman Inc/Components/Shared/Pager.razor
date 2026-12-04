@@ -32,3 +32,82 @@
         await PageChanged.InvokeAsync(page);
     }
 }
+
+@*
+==========================================================================
+ PAGER - återanvändbar komponent för pagination
+==========================================================================
+
+ VAD DEN GÖR
+ Pager ritar knapparna (Previous, 1, 2, 3 ... Next). Den vet ingenting om
+ produkter, tjänster eller annan data. Sidan som använder den sköter all
+ logik och Pager sköter bara knapparna.
+
+ PARAMETRAR
+   CurrentPage   (int)               Vilken sida användaren står på. Börjar på 1.
+   TotalPages    (int)               Hur många sidor det finns totalt.
+   PageChanged   (EventCallback<int>) Metod på föräldersidan som anropas när
+                                     användaren klickar på en knapp. Skickar
+                                     med numret på sidan man vill gå till.
+
+ Om TotalPages är 1 eller mindre ritas ingenting alls.
+
+ SÅ ANVÄNDER DU DEN PÅ EN SIDA
+
+ 1. Lägg till detta i @code på sidan:
+
+      private const int PageSize = 12;
+      private int currentPage = 1;
+
+      private int TotalPages =>
+          (int)Math.Ceiling(minLista.Count / (double)PageSize);
+
+      private IEnumerable<MinTyp> PagedItems =>
+          minLista.Skip((currentPage - 1) * PageSize).Take(PageSize);
+
+      private void GoToPage(int page) => currentPage = page;
+
+
+ 2. Loopa över PagedItems (inte hela listan):
+
+      @foreach (var item in PagedItems)
+      {
+          ...
+      }
+
+ 3. Lägg in komponenten där knapparna ska synas:
+
+      <Pager CurrentPage="currentPage"
+             TotalPages="TotalPages"
+             PageChanged="GoToPage" />
+
+ 4. Byt ut minLista och MinTyp mot din egen lista och typ.
+
+ Om sidan har sökning/filter: paginera den filtrerade listan och sätt
+ currentPage = 1 när filtret ändras.
+
+ SÅ FUNGERAR DEN
+
+ - Data går NER via parametrar: sidan skickar CurrentPage och TotalPages
+   till Pager.
+ - Händelser går UPP via EventCallback: när man klickar anropar Pager
+   PageChanged, vilket kör GoToPage på sidan.
+
+ Vid ett klick på knapp "2":
+   1. Knappen kör GoTo(2) i Pager.
+   2. GoTo kontrollerar att sidan är giltig (inte under 1, inte över
+      TotalPages och inte den sida vi redan står på).
+   3. PageChanged.InvokeAsync(2) anropar GoToPage(2) på föräldersidan.
+   4. GoToPage sätter currentPage = 2.
+   5. Blazor ritar om sidan, PagedItems räknas om och nya objekt visas.
+
+ DETALJER I KODEN
+
+ - var pageNumber = i; i for-loopen är en kopia. Utan den skulle alla
+   knappar fånga samma variabel i, som har värdet TotalPages + 1 när man
+   klickar. Med kopian får varje knapp sitt eget nummer.
+ - Previous är disabled på sida 1 och Next är disabled på sista sidan.
+ - Aktuell sida får CSS-klassen "active" (Bootstrap).
+ - Skip((currentPage - 1) * PageSize) hoppar över alla objekt som hör till
+   tidigare sidor, och Take(PageSize) tar objekten för den aktuella sidan.
+*@

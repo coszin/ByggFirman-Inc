@@ -34,8 +34,8 @@
         {
 
         }
-                                    @* EMPLOYEE VIEW*@
     }
+                                    @* EMPLOYEE VIEW*@
         <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
     @if (VisibleEmployees)
     {
@@ -163,10 +163,52 @@
     <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
     @if (VisibleDocuments)
     {
-        @foreach (var document in documents)
-        {
-
-        }
+        <div class="card mb-4">
+			<div class="card-header">
+				<strong>Documents</strong>
+            </div>
+			<div class="card-body">
+                @if (documents.Count == 0)
+                {
+                    <p class="text-muted mb-0"> No documents found.</p>
+                }
+                else
+                {
+                    <table class="table table-striped table-hover align-middle mb-0">
+						<thead>
+							<tr>
+								<th>Type</th>
+								<th>Date</th>
+                                <th>Employee</th>
+                                <th>Hours</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var document in documents)
+                            {
+                                <tr>
+									<td>@document.DOCUMENT_TYPE</td>
+                                    <td>@document.Date.ToString("yyyy-MM-dd")</td>
+                                    <td>@document.EmployeeId</td>
+                                    <td>@document.Hours</td>
+                                    <td>@((document.Hours * document.HourlyRate).ToString("N2"))</td>
+									<td class="text-end">
+										<a class="btn btn-sm btn-outline-primary"
+                                            href="/DashBoard/Documents/@document.Id">Details</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
     }
 
 </div>
+        @* @foreach (var document in documents)
+        {
+
+        } *@
