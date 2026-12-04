@@ -16,199 +16,201 @@
 @inject IFor_RentService For_RentService
 
 <h3>DashBoard</h3>
+
+@* KNAPPAR *@
 <div class="d-flex gap-2 mb-3">
-                                        @* PRODUCT VIEW*@
-    <button class="btn btn-outline-primary" @onclick="@ShowProducts">Show Products</button>
-    @if(VisibleProducts)
-    {
-        @foreach(var product in products)
-        {
-
-        }
-    }
-                                    @* SERVICE VIEW*@
+    <button class="btn btn-outline-primary" @onclick="ShowProducts">Show Products</button>
     <button class="btn btn-outline-primary" @onclick="ShowServices">Show Services</button>
-    @if (VisibleServices)
-    {
-        @foreach (var service in services)
-        {
-
-        }
-    }
-                                    @* EMPLOYEE VIEW*@
-        <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
-    @if (VisibleEmployees)
-    {
-        <div class="card mb-4">
-            <div class="card-header">
-                <strong>Customers</strong>
-            </div>
-            <div class="card-body">
-                @if (AspUserRows.Count == 0)
-                {
-                    <p class="text-muted mb-0">No customers found.</p>
-                }
-                else
-                {
-                    <div class="table-responsive">
-                        <table class="table table-striped align-middle mb-3">
-                            <thead>
-                                <tr>
-                                    <th>Employee</th>
-                                    <th>Company</th>
-                                    <th>Email</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var employee in GetCurrentPage())
-                                {
-                                    <tr>
-                                        <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
-                                        <td>@employee.CompanyName</td>
-                                        <td>@employee.Email</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-
-                    @if (PageCount > 1)
-                    {
-                        <nav aria-label="Customer pages">
-                            <ul class="pagination mb-0">
-                                <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
-                                    <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
-                                </li>
-                                @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
-                                {
-                                    var number = pageNumber;
-                                    <li class="page-item @(CurrentPage == number ? "active" : "")">
-                                        <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
-                                    </li>
-                                }
-                                <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
-                                    <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
-                                </li>
-                            </ul>
-                        </nav>
-                    }
-                }
-            </div>
-        </div>
-    }
-                                    @* CUSTOMER VIEW*@
+    <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
     <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
-    @if (VisibleCustomers)
-    {
-        <div class="card mb-4">
-            <div class="card-header">
-                <strong>Customers</strong>
-            </div>
-            <div class="card-body">
-                @if (AspUserRows.Count == 0)
-                {
-                    <p class="text-muted mb-0">No customers found.</p>
-                }
-                else
-                {
-                    <div class="table-responsive">
-                        <table class="table table-striped align-middle mb-3">
-                            <thead>
-                                <tr>
-                                    <th>Customer</th>
-                                    <th>Company</th>
-                                    <th>Email</th>
-                                    <th>Address</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach (var customer in GetCurrentPage())
-                                {
-                                    <tr>
-                                        <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
-                                        <td>@customer.CompanyName</td>
-                                        <td>@customer.Email</td>
-                                        <td>@customer.Address</td>
-                                    </tr>
-                                }
-                            </tbody>
-                        </table>
-                    </div>
-
-                    @if (PageCount > 1)
-                    {
-                        <nav aria-label="Customer pages">
-                            <ul class="pagination mb-0">
-                                <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
-                                    <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
-                                </li>
-                                @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
-                                {
-                                    var number = pageNumber;
-                                    <li class="page-item @(CurrentPage == number ? "active" : "")">
-                                        <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
-                                    </li>
-                                }
-                                <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
-                                    <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
-                                </li>
-                            </ul>
-                        </nav>
-                    }
-                }
-            </div>
-        </div>
-    }
-                                        @* DOCUMENT VIEW*@
     <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
-    @if (VisibleDocuments)
+</div>
+
+@* PRODUCT VIEW *@
+@if (VisibleProducts)
+{
+    @foreach (var product in products)
     {
-        <div class="card mb-4">
-			<div class="card-header">
-				<strong>Documents</strong>
-            </div>
-			<div class="card-body">
-                @if (documents.Count == 0)
-                {
-                    <p class="text-muted mb-0"> No documents found.</p>
-                }
-                else
-                {
-                    <table class="table table-striped table-hover align-middle mb-0">
-						<thead>
-							<tr>
-								<th>Type</th>
-								<th>Date</th>
+
+    }
+}
+
+@* SERVICE VIEW *@
+@if (VisibleServices)
+{
+    @foreach (var service in services)
+    {
+
+    }
+}
+
+@* EMPLOYEE VIEW *@
+@if (VisibleEmployees)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Employees</strong>
+        </div>
+        <div class="card-body">
+            @if (AspUserRows.Count == 0)
+            {
+                <p class="text-muted mb-0">No employees found.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-3">
+                        <thead>
+                            <tr>
                                 <th>Employee</th>
-                                <th>Hours</th>
-                                <th>Total</th>
-                                <th></th>
+                                <th>Company</th>
+                                <th>Email</th>
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var document in documents)
+                            @foreach (var employee in GetCurrentPage())
                             {
                                 <tr>
-									<td>@document.DOCUMENT_TYPE</td>
-                                    <td>@document.Date.ToString("yyyy-MM-dd")</td>
-                                    <td>@document.EmployeeId</td>
-                                    <td>@document.Hours</td>
-                                    <td>@((document.Hours * document.HourlyRate).ToString("N2"))</td>
-									<td class="text-end">
-										<a class="btn btn-sm btn-outline-primary"
-                                            href="/DashBoard/Documents/@document.Id">Details</a>
-                                    </td>
+                                    <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
+                                    <td>@employee.CompanyName</td>
+                                    <td>@employee.Email</td>
                                 </tr>
                             }
                         </tbody>
                     </table>
+                </div>
+
+                @if (PageCount > 1)
+                {
+                    <nav aria-label="Employee pages">
+                        <ul class="pagination mb-0">
+                            <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
+                            </li>
+                            @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                            {
+                                var number = pageNumber;
+                                <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                    <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
+                                </li>
+                            }
+                            <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                            </li>
+                        </ul>
+                    </nav>
                 }
-            </div>
+            }
         </div>
-    }
+    </div>
+}
 
-</div>
-        @* @foreach (var document in documents)
-        {
+@* CUSTOMER VIEW *@
+@if (VisibleCustomers)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Customers</strong>
+        </div>
+        <div class="card-body">
+            @if (AspUserRows.Count == 0)
+            {
+                <p class="text-muted mb-0">No customers found.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-3">
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                                <th>Address</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var customer in GetCurrentPage())
+                            {
+                                <tr>
+                                    <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
+                                    <td>@customer.CompanyName</td>
+                                    <td>@customer.Email</td>
+                                    <td>@customer.Address</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
 
-        } *@
+                @if (PageCount > 1)
+                {
+                    <nav aria-label="Customer pages">
+                        <ul class="pagination mb-0">
+                            <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
+                            </li>
+                            @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                            {
+                                var number = pageNumber;
+                                <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                    <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
+                                </li>
+                            }
+                            <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
+}
+
+@* DOCUMENT VIEW *@
+@if (VisibleDocuments)
+{
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Documents</strong>
+        </div>
+        <div class="card-body">
+            @if (documentRows.Count == 0)
+            {
+                <p class="text-muted mb-0">No documents found.</p>
+            }
+            else
+            {
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Type</th>
+                            <th>Date</th>
+                            <th>Employee</th>
+                            <th>Hours</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var row in documentRows)
+                        {
+                            <tr>
+                                <td>@row.Type</td>
+                                <td>@row.Date.ToString("yyyy-MM-dd")</td>
+                                <td>@row.EmployeeName</td>
+                                <td>@row.Hours</td>
+                                <td>@row.Total.ToString("N2")</td>
+                                <td class="text-end">
+                                    <a class="btn btn-sm btn-outline-primary"
+                                       href="/DashBoard/Documents/@row.Id">Details</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+}
