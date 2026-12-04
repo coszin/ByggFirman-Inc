@@ -87,6 +87,8 @@ namespace ByggFirman_Inc.Components.Pages
 
         private async Task LoadEmployees()
         {
+            EmployeeRows.Clear();
+
             AsyncServiceScope scope;
             UserManager<ApplicationUser> userManager;
             GetScoped(out scope, out userManager);
@@ -121,6 +123,8 @@ namespace ByggFirman_Inc.Components.Pages
 
         private async Task LoadProducts()
         {
+            ProductRows.Clear();
+
             var Products = await For_RentService.GetAllFor_RentAsync();
 
             foreach (var Product in Products)
@@ -137,6 +141,8 @@ namespace ByggFirman_Inc.Components.Pages
 
         private async Task LoadServices()
         {
+            ServiceRows.Clear();
+
             var Services = await ServiceService.GetAllServicesAsync();
 
             foreach (var Service in Services)
@@ -153,6 +159,8 @@ namespace ByggFirman_Inc.Components.Pages
 
         private async Task LoadCustomers()
         {
+            CustomerRows.Clear();
+
             AsyncServiceScope scope;
             UserManager<ApplicationUser> userManager;
             GetScoped(out scope, out userManager);
@@ -177,47 +185,6 @@ namespace ByggFirman_Inc.Components.Pages
             }
             CustomerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
         }
-
-        private static void GetRoles(AsyncServiceScope scope)
-        {
-            var roleManager = scope.ServiceProvider
-                .GetRequiredService<RoleManager<ApplicationRole>>();
-        }
-
-        private void GetScoped(out AsyncServiceScope scope, out UserManager<ApplicationUser> userManager)
-        {
-            scope = ScopeFactory.CreateAsyncScope();
-            userManager = scope.ServiceProvider
-                .GetRequiredService<UserManager<ApplicationUser>>();
-        }
-
-
-        private async Task LoadCustomer()
-        {
-            AsyncServiceScope scope;
-            UserManager<ApplicationUser> userManager;
-            GetScoped(out scope, out userManager);
-
-            var docs = await DocumentService.GetAllAsync();
-            documentRows.Clear();
-
-            foreach (var doc in docs)
-            {
-                var employeeUser = doc.employee is null
-                    ? null
-                    : await userManager.FindByIdAsync(doc.employee.AspNetUser_Id);
-
-                documentRows.Add(new DocumentRow(
-                    doc.Id,
-                    doc.DOCUMENT_TYPE.ToString(),
-                    doc.Date,
-                    employeeUser?.FullName ?? $"Employee #{doc.EmployeeId}",
-                    doc.Hours,
-                    doc.Hours * doc.HourlyRate));
-            }
-        }
-
-
         private async Task LoadDocuments()
         {
             await using var scope = ScopeFactory.CreateAsyncScope();
@@ -242,7 +209,22 @@ namespace ByggFirman_Inc.Components.Pages
                     doc.Hours * doc.HourlyRate));
             }
         }
-        //private IEnumerable<T> GetCurrentPage<T>(IEnumerable<T> items)
+
+        //GET SCOPED 
+
+        private static void GetRoles(AsyncServiceScope scope)
+        {
+            var roleManager = scope.ServiceProvider
+                .GetRequiredService<RoleManager<ApplicationRole>>();
+        }
+
+        private void GetScoped(out AsyncServiceScope scope, out UserManager<ApplicationUser> userManager)
+        {
+            scope = ScopeFactory.CreateAsyncScope();
+            userManager = scope.ServiceProvider
+                .GetRequiredService<UserManager<ApplicationUser>>();
+        }
+
         private void AskDelete(int id)
         {
             confirmDeleteId = id;
