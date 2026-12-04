@@ -32,122 +32,49 @@ namespace ByggFirman_Inc.Components.Pages
         private const int PageSize = 5;
         private int CurrentPage = 1;
         private int PageCount => Math.Max(1, (int)Math.Ceiling(CustomerRows.Count / (double)PageSize));
-        private sealed record CustomerRow(string Name, string UserName, string Email, string CompanyName, string Address);
-        private sealed record EmployeeRow(string Name, string UserName, string Role, string Email, string CompanyName);
-        private sealed record ProductAndServiceRow(string Name, string HourlyRate, string Description, string DetailedDescription);
+        private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
+        private sealed record EmployeeRow(int Id, string Name, string UserName, string Role, string Email, string CompanyName);
+        private sealed record ProductAndServiceRow(int Id, string Name, string HourlyRate, string Description, string DetailedDescription);
 
         protected override async Task OnInitializedAsync()
         {
-            var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-            var principal = authenticationState.User;
-
-            if (principal.Identity?.IsAuthenticated == true)
+            //?
+        }
+        private async Task ShowProducts() 
+        { VisibleProducts = !VisibleProducts; 
+          CurrentPage = 1;
+            if(VisibleProducts)
             {
-                await using var scope = ScopeFactory.CreateAsyncScope();
-                var userManager = scope.ServiceProvider
-                    .GetRequiredService<UserManager<ApplicationUser>>();
-                
-                var roleManager = scope.ServiceProvider
-                    .GetRequiredService<RoleManager<ApplicationRole>>();
-
-                //CUSTOEMR
-
-                var customers = await CustomerService.GetAllAsync();
-                var companies = await CompanyService.GetAllAsync();
-                var companyNames = companies.ToDictionary(company => company.Id, company => company.Name);
-
-                CustomerRows.Clear();
-
-                foreach (var customer in customers)
-                {
-                    var Customer = await userManager.FindByIdAsync(customer.AspNetUser_Id);
-                    companyNames.TryGetValue(customer.CompanyID, out var companyName);
-                    CustomerRows.Add(new CustomerRow(
-                        Customer?.FullName ?? string.Empty,
-                        Customer?.UserName ?? string.Empty,
-                        Customer?.Email ?? string.Empty,
-                        companyName ?? string.Empty,
-                        customer.Adress));
-                }
-                CustomerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
-
-                //EMPLOYEE
-
-                var employees = await EmployeeService.GetAllEmployeesAsync();
-
-                foreach (var employee in employees)
-                {
-                    var Employee = await userManager.FindByIdAsync(employee.AspNetUser_Id);
-                    var applicationUser = await userManager.FindByIdAsync(employee.AspNetUser_Id);
-
-                    var role = applicationUser is null
-                        ? string.Empty
-                        : string.Join(", ",
-                            (await userManager.GetRolesAsync(applicationUser))
-                                .Where(roleName => !string.Equals(
-                                    roleName,
-                                    "Employee",
-                                    StringComparison.OrdinalIgnoreCase)));
-
-                    EmployeeRows.Add(new EmployeeRow(
-                        Employee?.FullName ?? string.Empty,
-                        Employee?.UserName ?? string.Empty,
-                        role ?? string.Empty,
-                        Employee?.Email ?? string.Empty,
-                        "Byggfirman Inc" ?? string.Empty));
-                }
-                EmployeeRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
-
-                //PRODUCTS
-
-                var Products = await For_RentService.GetAllFor_RentAsync();
-
-                foreach (var Product in Products)
-                {
-                    ProductRows.Add(new ProductAndServiceRow(
-                        Product?.Name ?? string.Empty,
-                        Product?.HourlyRate.ToString() ?? string.Empty,
-                        Product?.Description ?? string.Empty,
-                        Product?.DetailedDescription ?? string.Empty));
-                }
-                ProductRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
-
-                //SERVICES
-
-                var Services = await ServiceService.GetAllServicesAsync();
-
-                foreach (var Service in Services)
-                {
-                    ServiceRows.Add(new ProductAndServiceRow(
-                        Service?.Name ?? string.Empty,
-                        Service?.HourlyRate.ToString() ?? string.Empty,
-                        Service?.Description ?? string.Empty,
-                        Service?.DetailedDescription ?? string.Empty));
-                }
-                ServiceRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+                await LoadProducts();
             }
         }
 
-        private void ShowProducts() 
-        { VisibleProducts = !VisibleProducts; 
-          CurrentPage = 1;
-        }
-
-        private void ShowServices() 
+        private async Task ShowServices() 
         { VisibleServices = !VisibleServices; 
           CurrentPage = 1;
+            if (VisibleServices)
+            {
+                await LoadServices();
+            }
         }
 
-        private void ShowEmployees() 
+        private async Task ShowEmployees() 
         { VisibleEmployees = !VisibleEmployees;
           CurrentPage = 1;
+            if(VisibleEmployees)
+            {
+                await LoadEmployees();
+            }
         }
 
-        private void ShowCustomers() 
+        private async Task ShowCustomers() 
         { VisibleCustomers = !VisibleCustomers;
           CurrentPage = 1;
+            if (VisibleCustomers)
+            {
+                await LoadCustomers();
+            }
         }
-
         private async Task ShowDocuments() 
         { 
             VisibleDocuments = !VisibleDocuments;
@@ -157,6 +84,139 @@ namespace ByggFirman_Inc.Components.Pages
                 await LoadDocuments();
             }
         }
+
+        private async Task LoadEmployees()
+        {
+            AsyncServiceScope scope;
+            UserManager<ApplicationUser> userManager;
+            GetScoped(out scope, out userManager);
+            GetRoles(scope);
+
+            var employees = await EmployeeService.GetAllEmployeesAsync();
+
+            foreach (var employee in employees)
+            {
+                var Employee = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+                var applicationUser = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+
+                var role = applicationUser is null
+                    ? string.Empty
+                    : string.Join(", ",
+                        (await userManager.GetRolesAsync(applicationUser))
+                            .Where(roleName => !string.Equals(
+                                roleName,
+                                "Employee",
+                                StringComparison.OrdinalIgnoreCase)));
+
+                EmployeeRows.Add(new EmployeeRow(
+                    employee.Id,
+                    Employee?.FullName ?? string.Empty,
+                    Employee?.UserName ?? string.Empty,
+                    role ?? string.Empty,
+                    Employee?.Email ?? string.Empty,
+                    "Byggfirman Inc" ?? string.Empty));
+            }
+            EmployeeRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private async Task LoadProducts()
+        {
+            var Products = await For_RentService.GetAllFor_RentAsync();
+
+            foreach (var Product in Products)
+            {
+                ProductRows.Add(new ProductAndServiceRow(
+                    Product.Id,
+                    Product?.Name ?? string.Empty,
+                    Product?.HourlyRate.ToString() ?? string.Empty,
+                    Product?.Description ?? string.Empty,
+                    Product?.DetailedDescription ?? string.Empty));
+            }
+            ProductRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private async Task LoadServices()
+        {
+            var Services = await ServiceService.GetAllServicesAsync();
+
+            foreach (var Service in Services)
+            {
+                ServiceRows.Add(new ProductAndServiceRow(
+                    Service.Id,
+                    Service?.Name ?? string.Empty,
+                    Service?.HourlyRate.ToString() ?? string.Empty,
+                    Service?.Description ?? string.Empty,
+                    Service?.DetailedDescription ?? string.Empty));
+            }
+            ServiceRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private async Task LoadCustomers()
+        {
+            AsyncServiceScope scope;
+            UserManager<ApplicationUser> userManager;
+            GetScoped(out scope, out userManager);
+
+            var customers = await CustomerService.GetAllAsync();
+            var companies = await CompanyService.GetAllAsync();
+            var companyNames = companies.ToDictionary(company => company.Id, company => company.Name);
+
+            CustomerRows.Clear();
+
+            foreach (var customer in customers)
+            {
+                var Customer = await userManager.FindByIdAsync(customer.AspNetUser_Id);
+                companyNames.TryGetValue(customer.CompanyID, out var companyName);
+                CustomerRows.Add(new CustomerRow(
+                    customer.Id,
+                    Customer?.FullName ?? string.Empty,
+                    Customer?.UserName ?? string.Empty,
+                    Customer?.Email ?? string.Empty,
+                    companyName ?? string.Empty,
+                    customer.Adress));
+            }
+            CustomerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        private static void GetRoles(AsyncServiceScope scope)
+        {
+            var roleManager = scope.ServiceProvider
+                .GetRequiredService<RoleManager<ApplicationRole>>();
+        }
+
+        private void GetScoped(out AsyncServiceScope scope, out UserManager<ApplicationUser> userManager)
+        {
+            scope = ScopeFactory.CreateAsyncScope();
+            userManager = scope.ServiceProvider
+                .GetRequiredService<UserManager<ApplicationUser>>();
+        }
+
+
+        private async Task LoadCustomer()
+        {
+            AsyncServiceScope scope;
+            UserManager<ApplicationUser> userManager;
+            GetScoped(out scope, out userManager);
+
+            var docs = await DocumentService.GetAllAsync();
+            documentRows.Clear();
+
+            foreach (var doc in docs)
+            {
+                var employeeUser = doc.employee is null
+                    ? null
+                    : await userManager.FindByIdAsync(doc.employee.AspNetUser_Id);
+
+                documentRows.Add(new DocumentRow(
+                    doc.Id,
+                    doc.DOCUMENT_TYPE.ToString(),
+                    doc.Date,
+                    employeeUser?.FullName ?? $"Employee #{doc.EmployeeId}",
+                    doc.Hours,
+                    doc.Hours * doc.HourlyRate));
+            }
+        }
+
 
         private async Task LoadDocuments()
         {
@@ -182,7 +242,7 @@ namespace ByggFirman_Inc.Components.Pages
                     doc.Hours * doc.HourlyRate));
             }
         }
-
+        //private IEnumerable<T> GetCurrentPage<T>(IEnumerable<T> items)
         private void AskDelete(int id)
         {
             confirmDeleteId = id;
@@ -193,7 +253,7 @@ namespace ByggFirman_Inc.Components.Pages
             confirmDeleteId = null;
         }
 
-        private async Task DeleteDocument(int id)
+        private async Task DeleteDocument(int id, int tni)
         {
             var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
             var principal = authenticationState.User;
@@ -202,7 +262,82 @@ namespace ByggFirman_Inc.Components.Pages
             {
                 return;
             }
+            switch (tni)
+            {
+                case 1:
+                    await DeleteDocument(id);
+                    break;
+                case 2:
+                    await DeleteEmployee(id);
+                    break;
+                case 3:
+                    await DeleteCustomer(id);
+                    break;
+                case 4:
+                    await DeleteProduct(id);
+                    break;
+                case 5:
+                    await DeleteService(id);
+                    break;
 
+            }
+            confirmDeleteId = null;
+        }
+
+        //Deleting
+
+        private async Task DeleteService(int id)
+        {
+            var doc = await ServiceService.GetServiceAsync(id);
+
+            if (doc != null)
+            {
+                await ServiceService.DeleteAsync(doc.Id);
+            }
+
+            await LoadServices();
+        }
+
+        private async Task DeleteProduct(int id)
+        {
+            var doc = await For_RentService.GetFor_RentByIdAsync(id);
+
+            if (doc != null)
+            {
+                await For_RentService.DeleteAsync(doc.Id);
+            }
+
+            await LoadProducts();
+        }
+
+        private async Task DeleteCustomer(int id)
+        {
+            var doc = await CustomerService.GetByIdAsync(id);
+
+            if (doc != null)
+            {
+                await CustomerService.DeleteAsync(doc.Id);
+
+            }
+
+            await LoadCustomers();
+        }
+
+        private async Task DeleteEmployee(int id)
+        {
+            var doc = await EmployeeService.GetEmployeeByIdAsync(id);
+
+            if (doc != null)
+            {
+                await EmployeeService.DeleteAsync(doc.Id);
+
+            }
+
+            await LoadEmployees();
+        }
+
+        private async Task DeleteDocument(int id)
+        {
             var doc = await DocumentService.GetAsync(id);
 
             if (doc != null)
@@ -212,7 +347,6 @@ namespace ByggFirman_Inc.Components.Pages
             }
 
             await LoadDocuments();
-            confirmDeleteId = null;
         }
 
         //PAGINATION
