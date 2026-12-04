@@ -97,7 +97,15 @@ namespace ByggFirman_Inc.Components.Pages
           CurrentPage = 1;
         }
 
-        private void ShowDocuments() { VisibleDocuments = !VisibleDocuments; }
+        private async Task ShowDocuments() 
+        { 
+            VisibleDocuments = !VisibleDocuments;
+            
+            if (VisibleDocuments)
+            {
+                await using var scope = ScopeFactory.CreateAsyncScope();
+            }
+        }
 
         //PAGINATION
 
