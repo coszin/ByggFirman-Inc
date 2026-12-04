@@ -19,7 +19,7 @@
 <div class="d-flex gap-2 mb-3">
                                         @* PRODUCT VIEW*@
     <button class="btn btn-outline-primary" @onclick="@ShowProducts">Show Products</button>
-    @if(VisableProducts)
+    @if(VisibleProducts)
     {
         @foreach(var product in products)
         {
@@ -28,7 +28,7 @@
     }
                                     @* SERVICE VIEW*@
     <button class="btn btn-outline-primary" @onclick="ShowServices">Show Services</button>
-    @if (VisableServices)
+    @if (VisibleServices)
     {
         @foreach (var service in services)
         {
@@ -37,7 +37,7 @@
                                     @* EMPLOYEE VIEW*@
     }
         <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
-    @if (VisableEmployees)
+    @if (VisibleEmployees)
     {
         <div class="card mb-4">
             <div class="card-header">
@@ -98,7 +98,7 @@
     }
                                     @* CUSTOMER VIEW*@
     <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
-    @if (VisableCustomers)
+    @if (VisibleCustomers)
     {
         <div class="card mb-4">
             <div class="card-header">
@@ -161,7 +161,7 @@
     }
                                         @* DOCUMENT VIEW*@
     <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
-    @if (VisableDocuments)
+    @if (VisibleDocuments)
     {
         @foreach (var document in documents)
         {
