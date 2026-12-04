@@ -203,6 +203,26 @@
                                 <td>@row.Hours</td>
                                 <td>@row.Total.ToString("N2")</td>
                                 <td class="text-end">
+                                    <AuthorizeView Roles="Admin">
+                                        @if (confirmDeleteId == row.Id)
+                                        {
+                                            <button class="btn btn-sm btn-danger"
+                                                    @onclick="() => DeleteDocument(row.Id)">
+                                                Confirm
+                                            </button>
+                                            <button class="btn btn-sm btn-secondary"
+                                                    @onclick="CancelDelete">
+                                                Cancel
+                                            </button>
+                                        }
+                                        else
+                                        {
+                                            <button class="btn btn-sm btn-outline-danger"
+                                                    @onclick="() => AskDelete(row.Id)">
+                                                Delete
+                                            </button>
+                                        }
+                                    </AuthorizeView>
                                     <a class="btn btn-sm btn-outline-primary"
                                        href="/DashBoard/Documents/@row.Id">Details</a>
                                 </td>

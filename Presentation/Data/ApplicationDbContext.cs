@@ -61,7 +61,7 @@ namespace Infrastructure.Data
 
             modelBuilder.Entity<Document>()
                 .Property(d => d.Hours)
-                .HasPrecision(5, 2);
+                .HasPrecision(10, 2);
 
             modelBuilder.Entity<For_Rent>()
                 .Property(f => f.HourlyRate)
