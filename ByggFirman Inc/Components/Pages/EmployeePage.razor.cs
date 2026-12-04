@@ -76,7 +76,7 @@ namespace ByggFirman_Inc.Components.Pages
                         customerRows.Add(new CustomerRow(
                             customer.Id,
                             customerUser?.FullName ?? string.Empty,
-                            customerUser?.UserName ?? customer.AspNetUser_Id,
+                            customerUser?.UserName ?? string.Empty,
                             customerUser?.Email ?? string.Empty,
                             companyName ?? string.Empty,
                             customer.Adress));

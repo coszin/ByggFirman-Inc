@@ -11,6 +11,9 @@
 @inject AuthenticationStateProvider AuthenticationStateProvider
 @inject ICustomerService CustomerService
 @inject ICompanyService CompanyService
+@inject IEmployeeService EmployeeService
+@inject IDocumentService DocumentService
+@inject IFor_RentService For_RentService
 
 <h3>DashBoard</h3>
 <div class="d-flex gap-2 mb-3">
@@ -32,14 +35,66 @@
 
         }
                                     @* EMPLOYEE VIEW*@
-        <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
     }
+        <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
     @if (VisableEmployees)
     {
-        @foreach (var employee in employees)
-        {
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Customers</strong>
+            </div>
+            <div class="card-body">
+                @if (AspUserRows.Count == 0)
+                {
+                    <p class="text-muted mb-0">No customers found.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-3">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var employee in GetCurrentPage())
+                                {
+                                    <tr>
+                                        <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
+                                        <td>@employee.CompanyName</td>
+                                        <td>@employee.Email</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
 
-        }
+                    @if (PageCount > 1)
+                    {
+                        <nav aria-label="Customer pages">
+                            <ul class="pagination mb-0">
+                                <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                    <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
+                                </li>
+                                @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                                {
+                                    var number = pageNumber;
+                                    <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                        <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
+                                    </li>
+                                }
+                                <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                    <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                }
+            </div>
+        </div>
     }
                                     @* CUSTOMER VIEW*@
     <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
@@ -50,7 +105,7 @@
                 <strong>Customers</strong>
             </div>
             <div class="card-body">
-                @if (customerRows.Count == 0)
+                @if (AspUserRows.Count == 0)
                 {
                     <p class="text-muted mb-0">No customers found.</p>
                 }
@@ -67,7 +122,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach (var customer in GetCurrentCustomerPage())
+                                @foreach (var customer in GetCurrentPage())
                                 {
                                     <tr>
                                         <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
@@ -85,17 +140,17 @@
                         <nav aria-label="Customer pages">
                             <ul class="pagination mb-0">
                                 <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
-                                    <button class="page-link" @onclick="PreviousCustomerPage" disabled="@(CurrentPage == 1)">Previous</button>
+                                    <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
                                 </li>
                                 @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
                                 {
                                     var number = pageNumber;
                                     <li class="page-item @(CurrentPage == number ? "active" : "")">
-                                        <button class="page-link" @onclick="() => GoToCustomerPage(number)">@number</button>
+                                        <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
                                     </li>
                                 }
                                 <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
-                                    <button class="page-link" @onclick="NextCustomerPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                                    <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
                                 </li>
                             </ul>
                         </nav>
