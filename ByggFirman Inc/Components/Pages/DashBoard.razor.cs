@@ -32,9 +32,9 @@ namespace ByggFirman_Inc.Components.Pages
         private const int PageSize = 5;
         private int CurrentPage = 1;
         private int PageCount => Math.Max(1, (int)Math.Ceiling(CustomerRows.Count / (double)PageSize));
-        private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
-        private sealed record EmployeeRow(int Id, string Name, string UserName, string Email, string CompanyName);
-        private sealed record ProductAndServiceRow(int Id, string Name, string HourlyRate, string Description, string DetailedDescription);
+        private sealed record CustomerRow(string Name, string UserName, string Email, string CompanyName, string Address);
+        private sealed record EmployeeRow(string Name, string UserName, string Role, string Email, string CompanyName);
+        private sealed record ProductAndServiceRow(string Name, string HourlyRate, string Description, string DetailedDescription);
 
         protected override async Task OnInitializedAsync()
         {
@@ -46,6 +46,9 @@ namespace ByggFirman_Inc.Components.Pages
                 await using var scope = ScopeFactory.CreateAsyncScope();
                 var userManager = scope.ServiceProvider
                     .GetRequiredService<UserManager<ApplicationUser>>();
+                
+                var roleManager = scope.ServiceProvider
+                    .GetRequiredService<RoleManager<ApplicationRole>>();
 
                 //CUSTOEMR
 
@@ -60,7 +63,6 @@ namespace ByggFirman_Inc.Components.Pages
                     var Customer = await userManager.FindByIdAsync(customer.AspNetUser_Id);
                     companyNames.TryGetValue(customer.CompanyID, out var companyName);
                     CustomerRows.Add(new CustomerRow(
-                        customer.Id,
                         Customer?.FullName ?? string.Empty,
                         Customer?.UserName ?? string.Empty,
                         Customer?.Email ?? string.Empty,
@@ -75,12 +77,23 @@ namespace ByggFirman_Inc.Components.Pages
 
                 foreach (var employee in employees)
                 {
-                    var Customer = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+                    var Employee = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+                    var applicationUser = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+
+                    var role = applicationUser is null
+                        ? string.Empty
+                        : string.Join(", ",
+                            (await userManager.GetRolesAsync(applicationUser))
+                                .Where(roleName => !string.Equals(
+                                    roleName,
+                                    "Employee",
+                                    StringComparison.OrdinalIgnoreCase)));
+
                     EmployeeRows.Add(new EmployeeRow(
-                        employee.Id,
-                        Customer?.FullName ?? string.Empty,
-                        Customer?.UserName ?? string.Empty,
-                        Customer?.Email ?? string.Empty,
+                        Employee?.FullName ?? string.Empty,
+                        Employee?.UserName ?? string.Empty,
+                        role ?? string.Empty,
+                        Employee?.Email ?? string.Empty,
                         "Byggfirman Inc" ?? string.Empty));
                 }
                 EmployeeRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
@@ -92,7 +105,6 @@ namespace ByggFirman_Inc.Components.Pages
                 foreach (var Product in Products)
                 {
                     ProductRows.Add(new ProductAndServiceRow(
-                        Product.Id,
                         Product?.Name ?? string.Empty,
                         Product?.HourlyRate.ToString() ?? string.Empty,
                         Product?.Description ?? string.Empty,
@@ -107,7 +119,6 @@ namespace ByggFirman_Inc.Components.Pages
                 foreach (var Service in Services)
                 {
                     ServiceRows.Add(new ProductAndServiceRow(
-                        Service.Id,
                         Service?.Name ?? string.Empty,
                         Service?.HourlyRate.ToString() ?? string.Empty,
                         Service?.Description ?? string.Empty,
@@ -116,9 +127,6 @@ namespace ByggFirman_Inc.Components.Pages
                 ServiceRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
             }
         }
-
-
-
 
         private void ShowProducts() 
         { VisibleProducts = !VisibleProducts; 

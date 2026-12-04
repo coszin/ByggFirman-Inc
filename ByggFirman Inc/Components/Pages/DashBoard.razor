@@ -45,9 +45,10 @@
                     <table class="table table-striped align-middle mb-3">
                         <thead>
                             <tr>
-                                <th>Employee</th>
-                                <th>Company</th>
-                                <th>Email</th>
+                                <th>Name</th>
+                                <th>HourlyRate</th>
+                                <th>Description</th>
+                                <th>DetailedDescription</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -107,9 +108,10 @@
                     <table class="table table-striped align-middle mb-3">
                         <thead>
                             <tr>
-                                <th>Employee</th>
-                                <th>Company</th>
-                                <th>Email</th>
+                                <th>Name</th>
+                                <th>HourlyRate</th>
+                                <th>Description</th>
+                                <th>DetailedDescription</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -171,6 +173,7 @@
                             <tr>
                                 <th>Employee</th>
                                 <th>Company</th>
+                                <th>Role</th>
                                 <th>Email</th>
                             </tr>
                         </thead>
@@ -180,6 +183,7 @@
                                 <tr>
                                     <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
                                     <td>@employee.CompanyName</td>
+                                    <td>@employee.Role</td>
                                     <td>@employee.Email</td>
                                 </tr>
                             }
