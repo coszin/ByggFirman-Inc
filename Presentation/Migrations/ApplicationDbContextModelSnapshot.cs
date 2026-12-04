@@ -186,8 +186,8 @@ namespace Infrastructure.Migrations
                         .HasColumnType("decimal(8,2)");
 
                     b.Property<decimal>("Hours")
-                        .HasPrecision(10, 2)
-                        .HasColumnType("decimal(10,2)");
+                        .HasPrecision(5, 2)
+                        .HasColumnType("decimal(5,2)");
 
                     b.Property<int?>("ServiceId")
                         .HasColumnType("int");

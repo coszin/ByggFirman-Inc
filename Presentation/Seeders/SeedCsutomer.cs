@@ -32,9 +32,9 @@ public static class SeedCsutomer
 
         await dbContext.SaveChangesAsync();
 
-        for (var customerNumber = 1; customerNumber <= 3; customerNumber++)
+        for (var customerNumber = 1; customerNumber <= 25; customerNumber++)
         {
-            var companyName = companies[customerNumber - 1];
+            var companyName = companies[(customerNumber - 1) % companies.Length];
             var company = await dbContext.Companies
                 .SingleAsync(existingCompany => existingCompany.Name == companyName);
 
@@ -47,6 +47,28 @@ public static class SeedCsutomer
                 1 => "Sven Lindström",
                 2 => "Maria Karlsson",
                 3 => "Johan Bergström",
+                4 => "Anna Andersson",
+                5 => "Erik Eriksson",
+                6 => "Elin Larsson",
+                7 => "Karl Johansson",
+                8 => "Liv Petersson",
+                9 => "Oskar Nilsson",
+                10 => "Sara Bengtsson",
+                11 => "Mats Jonsson",
+                12 => "Camilla Lundberg",
+                13 => "Daniel Svensson",
+                14 => "Emilia Berg",
+                15 => "Henrik Lind",
+                16 => "Julia Holm",
+                17 => "Marcus Ek",
+                18 => "Malin Åström",
+                19 => "Peter Lindberg",
+                20 => "Rebecka Bergström",
+                21 => "Stefan Karlsson",
+                22 => "Therese Magnusson",
+                23 => "Viktor Gustafsson",
+                24 => "Amanda Forsberg",
+                25 => "Andreas Sandberg",
                 _ => $"Customer {customerNumber}"
             };
 

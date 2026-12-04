@@ -36,7 +36,7 @@ public static class SeedEmployee
                 RecrutmentDay = new DateTime(2026, 2, 15)
             });
 
-        for (var employeeNumber = 4; employeeNumber <= 10; employeeNumber++)
+        for (var employeeNumber = 4; employeeNumber <= 30; employeeNumber++)
         {
             modelBuilder.Entity<Employee>().HasData(
                 new Employee
