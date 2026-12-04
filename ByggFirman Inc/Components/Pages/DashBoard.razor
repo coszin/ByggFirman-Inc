@@ -17,9 +17,15 @@
 
 <h3>DashBoard</h3>
 <div class="d-flex gap-2 mb-3">
-                                        @* PRODUCT VIEW*@
     <button class="btn btn-outline-primary" @onclick="@ShowProducts">Show Products</button>
-    @if(VisableProducts)
+    <button class="btn btn-outline-primary" @onclick="ShowServices">Show Services</button>
+    <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
+    <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
+    <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
+</div>
+
+                                        @* PRODUCT VIEW*@
+    @if(VisibleProducts)
     {
         @foreach(var product in products)
         {
@@ -27,24 +33,22 @@
         }
     }
                                     @* SERVICE VIEW*@
-    <button class="btn btn-outline-primary" @onclick="ShowServices">Show Services</button>
-    @if (VisableServices)
+    @if (VisibleServices)
     {
         @foreach (var service in services)
         {
 
         }
-                                    @* EMPLOYEE VIEW*@
     }
-        <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
-    @if (VisableEmployees)
+                                    @* EMPLOYEE VIEW*@
+    @if (VisibleEmployees)
     {
         <div class="card mb-4">
             <div class="card-header">
                 <strong>Customers</strong>
             </div>
             <div class="card-body">
-                @if (AspUserRows.Count == 0)
+                @if (EmployeeRows.Count == 0)
                 {
                     <p class="text-muted mb-0">No customers found.</p>
                 }
@@ -60,12 +64,13 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach (var employee in GetCurrentPage())
+                                @foreach (var employee in GetCurrentPage(EmployeeRows))
                                 {
                                     <tr>
                                         <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
                                         <td>@employee.CompanyName</td>
                                         <td>@employee.Email</td>
+                                        <td>@employee.CompanyName</td>
                                     </tr>
                                 }
                             </tbody>
@@ -97,15 +102,14 @@
         </div>
     }
                                     @* CUSTOMER VIEW*@
-    <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
-    @if (VisableCustomers)
+    @if (VisibleCustomers)
     {
         <div class="card mb-4">
             <div class="card-header">
                 <strong>Customers</strong>
             </div>
             <div class="card-body">
-                @if (AspUserRows.Count == 0)
+                @if (CustomerRows.Count == 0)
                 {
                     <p class="text-muted mb-0">No customers found.</p>
                 }
@@ -122,7 +126,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach (var customer in GetCurrentPage())
+                                @foreach (var customer in GetCurrentPage(CustomerRows))
                                 {
                                     <tr>
                                         <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
@@ -160,13 +164,10 @@
         </div>
     }
                                         @* DOCUMENT VIEW*@
-    <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
-    @if (VisableDocuments)
+    @if (VisibleDocuments)
     {
         @foreach (var document in documents)
         {
 
         }
     }
-
-</div>

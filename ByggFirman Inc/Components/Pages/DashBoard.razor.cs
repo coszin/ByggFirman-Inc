@@ -18,12 +18,15 @@ namespace ByggFirman_Inc.Components.Pages
         private readonly List<Employee> employees = new List<Employee>();
         private readonly List<Customer> customers = new List<Customer>();
         private readonly List<Document> documents = new List<Document>();
-        private readonly List<AspUserRow> AspUserRows = new List<AspUserRow>();
+
+        private readonly List<CustomerRow> CustomerRows = new List<CustomerRow>();
+        private readonly List<EmployeeRow> EmployeeRows = new List<EmployeeRow>();
 
         private const int PageSize = 5;
         private int CurrentPage = 1;
-        private int PageCount => Math.Max(1, (int)Math.Ceiling(AspUserRows.Count / (double)PageSize));
-        private sealed record AspUserRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
+        private int PageCount => Math.Max(1, (int)Math.Ceiling(CustomerRows.Count / (double)PageSize));
+        private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
+        private sealed record EmployeeRow(int Id, string Name, string UserName, string Email, string CompanyName);
 
         protected override async Task OnInitializedAsync()
         {
@@ -36,52 +39,44 @@ namespace ByggFirman_Inc.Components.Pages
                 var userManager = scope.ServiceProvider
                     .GetRequiredService<UserManager<ApplicationUser>>();
 
-                if(VisibleCustomers == true) 
+                var customers = await CustomerService.GetAllAsync();
+                var companies = await CompanyService.GetAllAsync();
+                var companyNames = companies.ToDictionary(company => company.Id, company => company.Name);
+
+                CustomerRows.Clear();
+
+                foreach (var customer in customers)
                 {
-                    var customers = await CustomerService.GetAllAsync();
-                    var companies = await CompanyService.GetAllAsync();
-                    var companyNames = companies.ToDictionary(company => company.Id, company => company.Name);
-
-                    AspUserRows.Clear();
-
-                    foreach (var customer in customers)
-                    {
-                        var AspUser = await userManager.FindByIdAsync(customer.AspNetUser_Id);
-                        companyNames.TryGetValue(customer.CompanyID, out var companyName);
-                        AspUserRows.Add(new AspUserRow(
-                            customer.Id,
-                            AspUser?.FullName ?? string.Empty,
-                            AspUser?.UserName ?? string.Empty,
-                            AspUser?.Email ?? string.Empty,
-                            companyName ?? string.Empty,
-                            customer.Adress));
-                    }
-
-                    AspUserRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+                    var Customer = await userManager.FindByIdAsync(customer.AspNetUser_Id);
+                    companyNames.TryGetValue(customer.CompanyID, out var companyName);
+                    CustomerRows.Add(new CustomerRow(
+                        customer.Id,
+                        Customer?.FullName ?? string.Empty,
+                        Customer?.UserName ?? string.Empty,
+                        Customer?.Email ?? string.Empty,
+                        companyName ?? string.Empty,
+                        customer.Adress));
                 }
-                else if(VisibleEmployees == true)
+                CustomerRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+
+                var employees = await EmployeeService.GetAllEmployeesAsync();
+
+                foreach (var employee in employees)
                 {
-                    var employees = await EmployeeService.GetAllEmployeesAsync();
-                    var companyName = "Byggfirman Inc";
-
-                    AspUserRows.Clear();
-
-                    foreach (var employee in employees)
-                    {
-                        var AspUser = await userManager.FindByIdAsync(employee.AspNetUser_Id);
-                        AspUserRows.Add(new AspUserRow(
-                            employee.Id,
-                            AspUser?.FullName ?? string.Empty,
-                            AspUser?.UserName ?? string.Empty,
-                            AspUser?.Email ?? string.Empty,
-                            companyName ?? string.Empty,
-                            string.Empty));
-                    }
-
-                    AspUserRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
+                    var Customer = await userManager.FindByIdAsync(employee.AspNetUser_Id);
+                    EmployeeRows.Add(new EmployeeRow(
+                        employee.Id,
+                        Customer?.FullName ?? string.Empty,
+                        Customer?.UserName ?? string.Empty,
+                        Customer?.Email ?? string.Empty,
+                        "Byggfirman Inc" ?? string.Empty));
                 }
+                EmployeeRows.Sort((left, right) => string.Compare(left.Name, right.Name, StringComparison.OrdinalIgnoreCase));
             }
         }
+
+
+
 
         private void ShowProducts() { VisibleProducts = !VisibleProducts; }
 
@@ -101,9 +96,9 @@ namespace ByggFirman_Inc.Components.Pages
 
         //PAGINATION
 
-        private IEnumerable<AspUserRow> GetCurrentPage()
+        private IEnumerable<T> GetCurrentPage<T>(IEnumerable<T> items)
         {
-            return AspUserRows
+            return items
                 .Skip((CurrentPage - 1) * PageSize)
                 .Take(PageSize);
         }
