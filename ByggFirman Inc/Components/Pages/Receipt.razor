@@ -1,0 +1,155 @@
+﻿@page "/my-receipts"
+@rendermode InteractiveServer
+@attribute [Authorize]
+
+@using System.Security.Claims
+@using Domain.Entities
+@using Infrastructure.Data
+@using Infrastructure.Identity
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+
+@inject AuthenticationStateProvider AuthStateProvider
+@inject IServiceScopeFactory ScopeFactory
+@attribute [Authorize(Roles = "Customer")]
+
+<PageTitle>My Receipts</PageTitle>
+
+<div class="receipts-container">
+    <h1>My Receipts</h1>
+
+    @if (!documents.Any())
+    {
+        <p>No receipts found.</p>
+    }
+    else
+    {
+        <table class="table receipt-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Service / Product</th>
+                    <th>Price</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var doc in documents)
+                {
+                    var type = doc.service != null ? "Service" : "Product";
+                    var itemName = doc.service?.Name ?? doc.for_Rent?.Name ?? "-";
+                    var price = doc.Hours > 0 ? doc.Hours * doc.HourlyRate : doc.HourlyRate;
+
+                    <tr>
+                        <td>@doc.Id</td>
+                        <td>@doc.Date.ToString("yyyy-MM-dd")</td>
+                        <td>@type</td>
+                        <td>@itemName</td>
+                        <td>@price.ToString("N2") SEK</td>
+                        <td>
+                            <button class="btn btn-primary btn-sm" @onclick="() => selectedDocument = doc">
+                                Detail
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+@if (selectedDocument is not null)
+{
+    var type = selectedDocument.service != null ? "Service" : "Product";
+    var itemName = selectedDocument.service?.Name ?? selectedDocument.for_Rent?.Name ?? "-";
+    var price = selectedDocument.Hours > 0
+        ? selectedDocument.Hours * selectedDocument.HourlyRate
+        : selectedDocument.HourlyRate;
+
+    <div class="receipt-overlay" @onclick="() => selectedDocument = null">
+        <div class="receipt-card" @onclick:stopPropagation="true">
+            <div class="receipt-header">
+                <h2>BYGGFIRMAN INC</h2>
+            </div>
+
+            <div class="receipt-body">
+                <div class="receipt-row">
+                    <span>Booked by:</span>
+                    <span>@users[selectedDocument.employee.AspNetUser_Id].FullName</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Customer:</span>
+                    <span>@customerName</span>
+                </div>
+                <div class="receipt-row">
+                    <span>Date:</span>
+                    <span>@selectedDocument.StartDate.ToString("yyyy-MM-dd") - @selectedDocument.EndDate.ToString("yyyy-MM-dd")</span>
+                </div>
+                <div class="receipt-row">
+                    <span>@type</span>
+                </div>
+                <div class="receipt-row">
+                    <span>@type:</span>
+                    <span>@itemName</span>
+                </div>
+                <div class="receipt-row receipt-total">
+                    <span>Price:</span>
+                    <span>@price.ToString("N2") SEK</span>
+                </div>
+            </div>
+            <div class="receipt-footer">
+                <p>Thank you for choosing ByggFirman Inc!</p>
+
+                <div class="receipt-buttons">
+                    <button class="btn btn-dark btn-sm" onclick="window.print()">
+                        Print
+                    </button>
+                    <button class="btn btn-dark btn-sm" @onclick="() => selectedDocument = null">
+                        Close
+                    </button>
+                </div>
+            </div>
+        </div> 
+    </div>
+ 
+}
+
+@code {
+    private List<Document> documents = new();
+    private Document? selectedDocument;
+    private Dictionary<string, ApplicationUser> users = new();
+    private string customerName = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthStateProvider.GetAuthenticationStateAsync();
+        var userId = authState.User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+        if (!string.IsNullOrEmpty(userId))
+        {
+            using var scope = ScopeFactory.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+            users = await db.Users.ToDictionaryAsync(u => u.Id);
+
+            if (users.TryGetValue(userId, out var currentUser))
+            {
+                customerName = !string.IsNullOrWhiteSpace(currentUser.FullName)
+                    ? currentUser.FullName
+                    : currentUser.Email ?? "Customer";
+            }
+
+            documents = await db.Set<CustomerDocuments>()
+                .Include(cd => cd.document).ThenInclude(d => d.service)
+                .Include(cd => cd.document).ThenInclude(d => d.for_Rent)
+                .Include(cd => cd.document).ThenInclude(d => d.employee)
+                .Where(cd => cd.customer.AspNetUser_Id == userId)
+                .Select(cd => cd.document)
+                .OrderByDescending(d => d.Date)
+                .ToListAsync();
+        }
+    }
+}
