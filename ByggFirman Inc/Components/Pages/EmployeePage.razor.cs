@@ -13,27 +13,32 @@ namespace ByggFirman_Inc.Components.Pages
     {
         private ApplicationUser? currentUser;
         private Employee? employee;
-        private readonly List<Shift> shifts = [];
-        private readonly List<CustomerRow> customerRows = [];
-        private readonly List<Service> availableServices = [];
-        private readonly List<For_Rent> availableProducts = [];
+
+        private readonly List<Shift> shifts = new List<Shift>();
+        private readonly List<Service> availableServices = new List<Service>();
+        private readonly List<For_Rent> availableProducts = new List<For_Rent>();
+        private readonly List<CustomerRow> customerRows = new List<CustomerRow>();
+
         private bool isScheduleVisible = false;
         private bool isOfferFormVisible = false;
-        private string selectedOfferType = "Service";
-        private int selectedOfferItemId;
-        private int selectedOfferCustomerId;
-        private DateTime offerStartDate = DateTime.Today;
-        private DateTime offerEndDate = DateTime.Today;
-        private string offerFormMessage = string.Empty;
         private bool offerSubmitSucceeded;
         private bool isCustomerListVisible = false;
+
+        private string selectedOfferType = "Service";
+        private string offerFormMessage = string.Empty;
+        private readonly string[] dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+        private int selectedOfferItemId;
+        private int selectedOfferCustomerId;
         private const int CustomerPageSize = 5;
         private int customerCurrentPage = 1;
-        private DateTime currentMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
         private int CustomerPageCount => Math.Max(1, (int)Math.Ceiling(customerRows.Count / (double)CustomerPageSize));
+        
+        private DateTime offerStartDate = DateTime.Today;
+        private DateTime offerEndDate = DateTime.Today;
+        private DateTime currentMonth = new(DateTime.Today.Year, DateTime.Today.Month, 1);
 
         private sealed record CustomerRow(int Id, string Name, string UserName, string Email, string CompanyName, string Address);
-        private readonly string[] dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 
         protected override async Task OnInitializedAsync()
         {
@@ -123,7 +128,7 @@ namespace ByggFirman_Inc.Components.Pages
         }
 
 
-        //CHEKING IF SUER IS CLOCKED IN OR OUT AND SAVECHANGES
+        //CHEKING IF USER IS CLOCKED IN/OUT AND THNETHEN SAVECHANGES TO TODAYS SHIFT
 
         private async Task ClockInAsync()
         {
@@ -219,13 +224,8 @@ namespace ByggFirman_Inc.Components.Pages
                 offerSubmitSucceeded = false;
             }
         }
-
-        //private void OnOfferTypeChanged(ChangeEventArgs args)
-        //{
-        //    selectedOfferType = args.Value?.ToString() ?? "Service";
-        //    selectedOfferItemId = 0;
-        //    offerFormMessage = string.Empty;
-        //}
+        
+        //FORMS LOGIC
 
         private sealed class OfferInputModel
         {
@@ -246,9 +246,6 @@ namespace ByggFirman_Inc.Components.Pages
         }
 
         private OfferInputModel Input { get; } = new();
-
-
-        //FORMS VALIDATION
 
         private async Task SubmitOfferAsync()
         {
@@ -372,7 +369,6 @@ namespace ByggFirman_Inc.Components.Pages
             Input.StartDate = DateTime.Today;
             Input.EndDate = DateTime.Today;
         }
-
 
         //PAGINATION
 

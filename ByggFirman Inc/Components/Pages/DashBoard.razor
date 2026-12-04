@@ -1,0 +1,117 @@
+﻿@page "/DashBoard"
+@rendermode InteractiveServer
+@attribute [Authorize (Roles="Admin,HR")]
+
+@using Domain.Entities
+@using Infrastructure.Identity
+@using Microsoft.AspNetCore.Authorization
+@using Microsoft.AspNetCore.Identity
+
+@inject IServiceScopeFactory ScopeFactory
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject ICustomerService CustomerService
+@inject ICompanyService CompanyService
+
+<h3>DashBoard</h3>
+<div class="d-flex gap-2 mb-3">
+                                        @* PRODUCT VIEW*@
+    <button class="btn btn-outline-primary" @onclick="@ShowProducts">Show Products</button>
+    @if(VisableProducts)
+    {
+        @foreach(var product in products)
+        {
+
+        }
+    }
+                                    @* SERVICE VIEW*@
+    <button class="btn btn-outline-primary" @onclick="ShowServices">Show Services</button>
+    @if (VisableServices)
+    {
+        @foreach (var service in services)
+        {
+
+        }
+                                    @* EMPLOYEE VIEW*@
+        <button class="btn btn-outline-primary" @onclick="ShowEmployees">Show Employees</button>
+    }
+    @if (VisableEmployees)
+    {
+        @foreach (var employee in employees)
+        {
+
+        }
+    }
+                                    @* CUSTOMER VIEW*@
+    <button class="btn btn-outline-primary" @onclick="ShowCustomers">Show Customers</button>
+    @if (VisableCustomers)
+    {
+        <div class="card mb-4">
+            <div class="card-header">
+                <strong>Customers</strong>
+            </div>
+            <div class="card-body">
+                @if (customerRows.Count == 0)
+                {
+                    <p class="text-muted mb-0">No customers found.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle mb-3">
+                            <thead>
+                                <tr>
+                                    <th>Customer</th>
+                                    <th>Company</th>
+                                    <th>Email</th>
+                                    <th>Address</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var customer in GetCurrentCustomerPage())
+                                {
+                                    <tr>
+                                        <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>
+                                        <td>@customer.CompanyName</td>
+                                        <td>@customer.Email</td>
+                                        <td>@customer.Address</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (PageCount > 1)
+                    {
+                        <nav aria-label="Customer pages">
+                            <ul class="pagination mb-0">
+                                <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                    <button class="page-link" @onclick="PreviousCustomerPage" disabled="@(CurrentPage == 1)">Previous</button>
+                                </li>
+                                @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                                {
+                                    var number = pageNumber;
+                                    <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                        <button class="page-link" @onclick="() => GoToCustomerPage(number)">@number</button>
+                                    </li>
+                                }
+                                <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                    <button class="page-link" @onclick="NextCustomerPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                                </li>
+                            </ul>
+                        </nav>
+                    }
+                }
+            </div>
+        </div>
+    }
+                                        @* DOCUMENT VIEW*@
+    <button class="btn btn-outline-primary" @onclick="ShowDocuments">Show Documents</button>
+    @if (VisableDocuments)
+    {
+        @foreach (var document in documents)
+        {
+
+        }
+    }
+
+</div>
