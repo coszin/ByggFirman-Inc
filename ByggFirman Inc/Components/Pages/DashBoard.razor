@@ -64,7 +64,7 @@
                                             @if (confirmDeleteId == product.Id)
                                             {
                                                 <button class="btn btn-sm btn-danger"
-                                                        @onclick="() => DeleteDocument(product.Id, 1)">
+                                                        @onclick="() => DeleteDocument(product.Id, 4)">
                                                     Confirm
                                                 </button>
                                                 <button class="btn btn-sm btn-secondary"
@@ -151,7 +151,7 @@
                                             @if (confirmDeleteId == service.Id)
                                             {
                                                 <button class="btn btn-sm btn-danger"
-                                                        @onclick="() => DeleteDocument(service.Id, 1)">
+                                                        @onclick="() => DeleteDocument(service.Id, 5)">
                                                     Confirm
                                                 </button>
                                                 <button class="btn btn-sm btn-secondary"
@@ -238,7 +238,7 @@
                                         @if (confirmDeleteId == employee.Id)
                                         {
                                             <button class="btn btn-sm btn-danger"
-                                                    @onclick="() => DeleteDocument(employee.Id, 1)">
+                                                    @onclick="() => DeleteDocument(employee.Id, 2)">
                                                 Confirm
                                             </button>
                                             <button class="btn btn-sm btn-secondary"
@@ -325,7 +325,7 @@
                                         @if (confirmDeleteId == customer.Id)
                                         {
                                             <button class="btn btn-sm btn-danger"
-                                                    @onclick="() => DeleteDocument(customer.Id, 1)">
+                                                    @onclick="() => DeleteDocument(customer.Id, 3)">
                                                 Confirm
                                             </button>
                                             <button class="btn btn-sm btn-secondary"
