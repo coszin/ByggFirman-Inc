@@ -7,13 +7,14 @@
 @using Microsoft.AspNetCore.Authorization
 @using Microsoft.AspNetCore.Identity
 
-@inject IServiceScopeFactory ScopeFactory
 @inject AuthenticationStateProvider AuthenticationStateProvider
+@inject IServiceScopeFactory ScopeFactory
 @inject ICustomerService CustomerService
 @inject ICompanyService CompanyService
 @inject IEmployeeService EmployeeService
 @inject IDocumentService DocumentService
 @inject IFor_RentService For_RentService
+@inject IServiceService ServiceService
 
 <h3>DashBoard</h3>
 
@@ -29,19 +30,125 @@
 @* PRODUCT VIEW *@
 @if (VisibleProducts)
 {
-    @foreach (var product in products)
-    {
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Products</strong>
+        </div>
+        <div class="card-body">
+            @if (ProductRows.Count == 0)
+            {
+                <p class="text-muted mb-0">No products found.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-3">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var product in GetCurrentPage(ProductRows))
+                            {
+                                <tr>
+                                    <td>@product.Name</td>
+                                    <td>@product.HourlyRate</td>
+                                    <td>@product.Description</td>
+                                    <td>@product.DetailedDescription</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
 
-    }
+                @if (PageCount > 1)
+                {
+                    <nav aria-label="Product pages">
+                        <ul class="pagination mb-0">
+                            <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
+                            </li>
+                            @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                            {
+                                var number = pageNumber;
+                                <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                    <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
+                                </li>
+                            }
+                            <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
 }
 
 @* SERVICE VIEW *@
 @if (VisibleServices)
 {
-    @foreach (var service in services)
-    {
+    <div class="card mb-4">
+        <div class="card-header">
+            <strong>Services</strong>
+        </div>
+        <div class="card-body">
+            @if (ServiceRows.Count == 0)
+            {
+                <p class="text-muted mb-0">No services found.</p>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped align-middle mb-3">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Company</th>
+                                <th>Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var service in GetCurrentPage(ServiceRows))
+                            {
+                                <tr>
+                                    <td>@service.Name</td>
+                                    <td>@service.HourlyRate</td>
+                                    <td>@service.Description</td>
+                                    <td>@service.DetailedDescription</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
 
-    }
+                @if (PageCount > 1)
+                {
+                    <nav aria-label="Service pages">
+                        <ul class="pagination mb-0">
+                            <li class="page-item @(CurrentPage == 1 ? "disabled" : "")">
+                                <button class="page-link" @onclick="PreviousPage" disabled="@(CurrentPage == 1)">Previous</button>
+                            </li>
+                            @for (var pageNumber = 1; pageNumber <= PageCount; pageNumber++)
+                            {
+                                var number = pageNumber;
+                                <li class="page-item @(CurrentPage == number ? "active" : "")">
+                                    <button class="page-link" @onclick="() => GoToPage(number)">@number</button>
+                                </li>
+                            }
+                            <li class="page-item @(CurrentPage == PageCount ? "disabled" : "")">
+                                <button class="page-link" @onclick="NextPage" disabled="@(CurrentPage == PageCount)">Next</button>
+                            </li>
+                        </ul>
+                    </nav>
+                }
+            }
+        </div>
+    </div>
 }
 
 @* EMPLOYEE VIEW *@
@@ -52,7 +159,7 @@
             <strong>Employees</strong>
         </div>
         <div class="card-body">
-            @if (AspUserRows.Count == 0)
+            @if (EmployeeRows.Count == 0)
             {
                 <p class="text-muted mb-0">No employees found.</p>
             }
@@ -68,7 +175,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var employee in GetCurrentPage())
+                            @foreach (var employee in GetCurrentPage(EmployeeRows))
                             {
                                 <tr>
                                     <td>@(!string.IsNullOrWhiteSpace(employee.Name) ? employee.Name : employee.UserName)</td>
@@ -113,7 +220,7 @@
             <strong>Customers</strong>
         </div>
         <div class="card-body">
-            @if (AspUserRows.Count == 0)
+            @if (CustomerRows.Count == 0)
             {
                 <p class="text-muted mb-0">No customers found.</p>
             }
@@ -130,7 +237,7 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @foreach (var customer in GetCurrentPage())
+                            @foreach (var customer in GetCurrentPage(CustomerRows))
                             {
                                 <tr>
                                     <td>@(!string.IsNullOrWhiteSpace(customer.Name) ? customer.Name : customer.UserName)</td>

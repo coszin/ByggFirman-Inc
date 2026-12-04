@@ -40,10 +40,30 @@ public static class SeedIdentityData
             "Alva Holm",
             "Lucas Ek",
             "Freja Åström",
-            "Viktor Lindberg"
+            "Viktor Lindberg",
+            "Astrid Andersson",
+            "Hugo Persson",
+            "Maja Larsson",
+            "William Johansson",
+            "Elsa Nilsson",
+            "Oliver Eriksson",
+            "Wilma Lindberg",
+            "Elias Karlsson",
+            "Ella Svensson",
+            "Leon Axelsson",
+            "Alice Magnusson",
+            "Adam Bergström",
+            "Saga Lind",
+            "Isak Holm",
+            "Ida Gustafsson",
+            "Filip Åström",
+            "Linnea Lund",
+            "Arvid Berg",
+            "Nova Forsberg",
+            "Milton Sandberg"
         };
 
-        for (var employeeNumber = 4; employeeNumber <= 10; employeeNumber++)
+        for (var employeeNumber = 4; employeeNumber <= 30; employeeNumber++)
         {
             var fullName = additionalEmployeeNames[employeeNumber - 4];
             var employee = await CreateUserAsync(
@@ -152,7 +172,7 @@ public static class SeedIdentityData
                 employee.Wage, employee.Description, employee.RecruitmentDay);
         }
 
-        for (var employeeNumber = 4; employeeNumber <= 10; employeeNumber++)
+        for (var employeeNumber = 4; employeeNumber <= 30; employeeNumber++)
         {
             await EnsureEmployeeAsync(
                 dbContext,
