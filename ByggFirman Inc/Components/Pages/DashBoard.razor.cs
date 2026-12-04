@@ -16,6 +16,7 @@ namespace ByggFirman_Inc.Components.Pages
 
         private sealed record DocumentRow(int Id, string Type, DateTime Date, string EmployeeName, decimal Hours, decimal Total);
         private readonly List<DocumentRow> documentRows = new();
+        private int? confirmDeleteId = null;
 
         private readonly List<Products> products = new List<Products>();
         private readonly List<Services> services = new List<Services>();
@@ -107,28 +108,65 @@ namespace ByggFirman_Inc.Components.Pages
             
             if (VisibleDocuments)
             {
-                await using var scope = ScopeFactory.CreateAsyncScope();
-                var userManager = scope.ServiceProvider
-                    .GetRequiredService<UserManager<ApplicationUser>>();
-
-                var docs = await DocumentService.GetAllAsync();
-                documentRows.Clear();
-
-                foreach (var doc in docs)
-                {
-                    var employeeUser = doc.employee is null
-                        ? null
-                        : await userManager.FindByIdAsync(doc.employee.AspNetUser_Id);
-
-                    documentRows.Add(new DocumentRow(
-                        doc.Id,
-                        doc.DOCUMENT_TYPE.ToString(),
-                        doc.Date,
-                        employeeUser?.FullName ?? $"Employee #{doc.EmployeeId}",
-                        doc.Hours,
-                        doc.Hours * doc.HourlyRate));
-                }
+                await LoadDocuments();
             }
+        }
+
+        private async Task LoadDocuments()
+        {
+            await using var scope = ScopeFactory.CreateAsyncScope();
+            var userManager = scope.ServiceProvider
+                .GetRequiredService<UserManager<ApplicationUser>>();
+
+            var docs = await DocumentService.GetAllAsync();
+            documentRows.Clear();
+
+            foreach (var doc in docs)
+            {
+                var employeeUser = doc.employee is null
+                    ? null
+                    : await userManager.FindByIdAsync(doc.employee.AspNetUser_Id);
+
+                documentRows.Add(new DocumentRow(
+                    doc.Id,
+                    doc.DOCUMENT_TYPE.ToString(),
+                    doc.Date,
+                    employeeUser?.FullName ?? $"Employee #{doc.EmployeeId}",
+                    doc.Hours,
+                    doc.Hours * doc.HourlyRate));
+            }
+        }
+
+        private void AskDelete(int id)
+        {
+            confirmDeleteId = id;
+        }
+
+        private void CancelDelete()
+        {
+            confirmDeleteId = null;
+        }
+
+        private async Task DeleteDocument(int id)
+        {
+            var authenticationState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var principal = authenticationState.User;
+
+            if (!principal.IsInRole("Admin"))
+            {
+                return;
+            }
+
+            var doc = await DocumentService.GetAsync(id);
+
+            if (doc != null)
+            {
+                await DocumentService.DeleteAsync(doc);
+
+            }
+
+            await LoadDocuments();
+            confirmDeleteId = null;
         }
 
         //PAGINATION
